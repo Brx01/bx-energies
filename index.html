@@ -12,14 +12,6 @@
 <meta name="author" content="BX Energies Nigeria">
 <link rel="canonical" href="https://bxenergies.com">
 
-<!-- Favicons -->
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="icon" href="/favicon.ico">
-<meta name="theme-color" content="#0047AB">
-
 <!-- Open Graph -->
 <meta property="og:type" content="business.business">
 <meta property="og:url" content="https://bxenergies.com">
@@ -101,7 +93,7 @@ header{background:#fff;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);d
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .p-btn,.s-btn{padding:8px 4px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;font-weight:700;cursor:pointer;font-size:.84rem}
 .p-btn.active,.s-btn.active{background:#e0f2fe;border-color:#00A8E8;color:#0056D2}
-label.lbl{display:block;font-size:.85rem;font inter-weight:700;color:#334155;margin:8px 0 4px}
+label.lbl{display:block;font-size:.85rem;font-weight:700;color:#334155;margin:8px 0 4px}
 input[type=number],input[type=text],select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:.95rem;background:#fff}
 input.err{border-color:#dc2626;background:#fef2f2}
 .err-msg{color:#dc2626;font-size:.78rem;font-weight:600;margin-top:4px;display:none}
@@ -333,8 +325,7 @@ function setSrv(d) {
   document.getElementById("btnWalk").classList.toggle("active", !d);
   document.getElementById("addrWrap").style.display = d ? "block" : "none";
   document.getElementById("delLbl").innerText = d ? "Pickup + Delivery:" : "Plant Walk-In:";
-  document.getElementById("del
-  document.get("delCost").innerText = d ? "₦2,000" : "₦0";
+  document.getElementById("delCost").innerText = d ? "₦2,000" : "₦0";
   clearAddrErr();
   calc();
 }
@@ -427,4 +418,4 @@ document.getElementById("addr").addEventListener("input", () => {
 calc();
 </script>
 </body>
-  </html>
+          </html>
