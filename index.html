@@ -163,12 +163,15 @@ footer a{color:#00A8E8;text-decoration:none}
           <input type="checkbox" id="buyCyl" onchange="toggleCyl()"> Need a Brand-New Cylinder?
         </label>
         <div id="cylWrap" style="display:none;margin-top:8px">
-          <select id="cylSize" onchange="calc()">
-            <option value="33000" data-label="Brand-New 6kg Cylinder (Empty)">Brand-New 6kg Cylinder (Empty) (+₦33,000)</option>
-            <option value="49500" data-label="Brand-New 12.5kg Cylinder (Empty)" selected>Brand-New 12.5kg Cylinder (Empty) (+₦49,500)</option>
-            <option value="121000" data-label="Brand-New 25kg Cylinder (Empty)">Brand-New 25kg Cylinder (Empty) (+₦121,000)</option>
-            <option value="220000" data-label="Brand-New 50kg Commercial Cylinder (Empty)">Brand-New 50kg Commercial Cylinder (Empty) (+₦220,000)</option>
+          <select id="cylSize" onchange="onCylSizeChange()">
+            <option value="33000" data-kg="6" data-label="Brand-New 6kg Cylinder (Empty)">Brand-New 6kg Cylinder (Empty) (+₦33,000)</option>
+            <option value="49500" data-kg="12.5" data-label="Brand-New 12.5kg Cylinder (Empty)" selected>Brand-New 12.5kg Cylinder (Empty) (+₦49,500)</option>
+            <option value="121000" data-kg="25" data-label="Brand-New 25kg Cylinder (Empty)">Brand-New 25kg Cylinder (Empty) (+₦121,000)</option>
+            <option value="220000" data-kg="50" data-label="Brand-New 50kg Commercial Cylinder (Empty)">Brand-New 50kg Commercial Cylinder (Empty) (+₦220,000)</option>
           </select>
+          <label style="font-weight:700;color:#15803d;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:10px">
+            <input type="checkbox" id="fillCyl" onchange="onFillToggle()"> Fill this cylinder
+          </label>
         </div>
       </div>
 
@@ -207,6 +210,8 @@ footer a{color:#00A8E8;text-decoration:none}
         <div class="t-row" id="addRow" style="display:none"><span>Accessories:</span><span id="addCost">₦0</span></div>
         <div class="t-main"><span>Total Payable:</span><span id="total">₦20,750</span></div>
       </div>
+
+      <div id="orderErr" class="err-msg" style="margin-bottom:8px">Please select gas weight, a new cylinder, or at least one accessory before ordering.</div>
 
       <a id="waOrderBtn" href="https://wa.me/2349038098658" target="_blank" rel="noopener noreferrer" onclick="return validateOrder(event)" class="btn" style="width:100%">📲 Send Order via WhatsApp</a>
       <button type="button" onclick="copyOrder()" id="copyBtn" class="btn-sec">📋 Copy Order Summary</button>
@@ -270,6 +275,7 @@ footer a{color:#00A8E8;text-decoration:none}
 const RATE = 1500;
 const DEL  = 2000;
 const WA   = "2349038098658";
+const PRESETS = [6, 12.5, 25, 50];
 let isDel = true;
 let orderMsg = "";
 
@@ -299,6 +305,10 @@ function clearAddrErr() {
   document.getElementById("addrErr").style.display = "none";
 }
 
+function clearOrderErr() {
+  document.getElementById("orderErr").style.display = "none";
+}
+
 function pickArea(a) {
   const i = document.getElementById("addr");
   i.value = a + " - ";
@@ -308,15 +318,55 @@ function pickArea(a) {
 }
 
 function toggleCyl() {
-  document.getElementById("cylWrap").style.display = document.getElementById("buyCyl").checked ? "block" : "none";
+  const checked = document.getElementById("buyCyl").checked;
+  document.getElementById("cylWrap").style.display = checked ? "block" : "none";
+  if (!checked) {
+    document.getElementById("fillCyl").checked = false;
+  }
   calc();
+}
+
+function onCylSizeChange() {
+  if (document.getElementById("fillCyl").checked) {
+    applyFillKg();
+  } else {
+    calc();
+  }
+}
+
+function onFillToggle() {
+  if (document.getElementById("fillCyl").checked) {
+    applyFillKg();
+  } else {
+    calc();
+  }
+}
+
+function applyFillKg() {
+  const s = document.getElementById("cylSize");
+  const opt = s.options[s.selectedIndex];
+  const kgVal = parseFloat(opt.dataset.kg) || 0;
+  document.getElementById("kg").value = kgVal;
+  document.getElementById("amt").value = Math.round(kgVal * RATE);
+  syncPresetButtons(kgVal);
+  calc();
+}
+
+function syncPresetButtons(kgVal) {
+  document.querySelectorAll(".p-btn").forEach(x => x.classList.remove("active"));
+  const match = PRESETS.find(p => Math.abs(p - kgVal) < 0.001);
+  if (match !== undefined) {
+    const btns = document.querySelectorAll(".p-btn");
+    const idx = PRESETS.indexOf(match);
+    if (btns[idx]) btns[idx].classList.add("active");
+  }
 }
 
 function setKg(v, b) {
   document.querySelectorAll(".p-btn").forEach(x => x.classList.remove("active"));
   b.classList.add("active");
   document.getElementById("kg").value = v;
-  fromKg();
+  fromKg(true); // true = already synced from button
 }
 
 function setSrv(d) {
@@ -330,20 +380,24 @@ function setSrv(d) {
   calc();
 }
 
-function fromKg() {
+function fromKg(fromButton) {
   const raw = parseFloat(document.getElementById("kg").value);
   const k = isNaN(raw) ? 0 : Math.max(0, raw);
   if (raw < 0) document.getElementById("kg").value = 0;
   document.getElementById("amt").value = Math.round(k * RATE);
+  if (!fromButton) {
+    syncPresetButtons(k);
+  }
   calc();
 }
 
 function fromAmt() {
-  document.querySelectorAll(".p-btn").forEach(x => x.classList.remove("active"));
   const raw = parseFloat(document.getElementById("amt").value);
   const a = isNaN(raw) ? 0 : Math.max(0, raw);
   if (raw < 0) document.getElementById("amt").value = 0;
-  document.getElementById("kg").value = (a / RATE).toFixed(2);
+  const k = a / RATE;
+  document.getElementById("kg").value = k.toFixed(2);
+  syncPresetButtons(k);
   calc();
 }
 
@@ -386,23 +440,48 @@ function calc() {
 
   orderMsg = m;
   document.getElementById("waOrderBtn").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+  clearOrderErr();
+}
+
+function hasItems() {
+  const g = Math.max(0, parseFloat(document.getElementById("amt").value) || 0);
+  const buyCyl = document.getElementById("buyCyl").checked;
+  let a = 0;
+  if (document.getElementById("oring").checked) a += 200;
+  if (document.getElementById("burner").checked) a += 3000;
+  if (document.getElementById("hose").checked) a += 3500;
+  if (document.getElementById("regulator").checked) a += 4500;
+  return g > 0 || buyCyl || a > 0;
 }
 
 function validateOrder(e) {
   calc();
   const addrInput = document.getElementById("addr");
+  let valid = true;
+
+  if (!hasItems()) {
+    e.preventDefault();
+    document.getElementById("orderErr").style.display = "block";
+    valid = false;
+  }
+
   if (isDel && !addrInput.value.trim()) {
     e.preventDefault();
     addrInput.classList.add("err");
     document.getElementById("addrErr").style.display = "block";
     addrInput.focus();
-    return false;
+    valid = false;
   }
-  return true;
+
+  return valid;
 }
 
 function copyOrder() {
   calc();
+  if (!hasItems()) {
+    document.getElementById("orderErr").style.display = "block";
+    return;
+  }
   navigator.clipboard.writeText(orderMsg).then(() => {
     const b = document.getElementById("copyBtn");
     b.innerText = "✅ Copied! Paste in WhatsApp (+234 903 809 8658)";
@@ -418,4 +497,4 @@ document.getElementById("addr").addEventListener("input", () => {
 calc();
 </script>
 </body>
-          </html>
+                                                             </html>
