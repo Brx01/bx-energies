@@ -95,7 +95,7 @@ header{background:#fff;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);d
 .wrap{max-width:1080px;margin:auto;padding:24px 16px}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .hero-img{margin-top:18px;border-radius:16px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,71,171,.15);position:relative}
-.hero-img img{width:100%;height:240px;object-fit:cover;display:block}
+.hero-img img{width:100%;height:240px;object-fit:cover;display:block;aspect-ratio:3/2}
 .badge{position:absolute;bottom:10px;left:10px;background:rgba(11,19,43,.88);color:#4ADE80;font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:50px}
 .card{background:#fff;padding:20px;border-radius:18px;box-shadow:0 8px 25px rgba(0,0,0,.08);border-top:5px solid #00A8E8}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
@@ -118,7 +118,7 @@ input.err{border-color:#dc2626;background:#fef2f2}
 .box{background:#fff;padding:18px;border-radius:14px;border:1px solid #e2e8f0}
 .bulk{background:linear-gradient(135deg,#0B132B,#003d82);color:#fff;border-radius:18px;padding:24px;display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center}
 .tag{display:inline-block;background:rgba(255,255,255,.12);color:#4ADE80;font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:50px;margin:4px 4px 0 0}
-.gal img{width:100%;height:210px;object-fit:cover;border-radius:12px;display:block;background:#e2e8f0}
+.gal img{width:100%;height:210px;object-fit:cover;border-radius:12px;display:block;background:#e2e8f0;aspect-ratio:3/2}
 footer{background:#060B19;color:#94a3b8;padding:32px 16px;text-align:center;margin-top:30px;font-size:.9rem}
 footer a{color:#00A8E8;text-decoration:none}
 .soc{display:flex;justify-content:center;gap:14px;margin-top:14px}
@@ -143,13 +143,14 @@ footer a{color:#00A8E8;text-decoration:none}
       <p style="color:#64748b">100% digitally metered LPG refills, brand-new cylinders & accessories, and free home safety leak checks. Open Mon–Sat (7am–9pm) & Sun (10am–9pm).</p>
       <a href="https://wa.me/2349038098658" target="_blank" rel="noopener noreferrer" class="btn">📲 Chat on WhatsApp</a>
       <div class="hero-img">
-        <img src="plant-day.jpg" alt="BX Energies LPG plant at Amagba Junction, Benin City" onerror="this.src='https://placehold.co/600x400/0047AB/FFFFFF?text=BX+Energies+Plant'">
+        <img src="plant-day.jpg" width="600" height="400" alt="BX Energies LPG plant at Amagba Junction, Benin City" decoding="async" fetchpriority="high">
         <span class="badge">🏭 1.5MT Plant • Amagba Junction</span>
       </div>
     </div>
 
     <div class="card">
-      <h2 style="font-size:1.15rem;margin:0 0 10px;color:#0B132B">Instant Refill & Cylinder Calculator (₦1,500/kg)</h2>
+      <h2 style="font-size:1.15rem;margin:0 0 4px;color:#0B132B">Instant Refill & Cylinder Calculator (₦1,500/kg)</h2>
+      <p style="font-size:.75rem;color:#64748b;margin:0 0 10px">Price last updated: 8 Dec 2026</p>
       <div class="g4">
         <button type="button" class="p-btn" onclick="setKg(6,this)">6 kg</button>
         <button type="button" class="p-btn active" onclick="setKg(12.5,this)">12.5 kg</button>
@@ -201,7 +202,7 @@ footer a{color:#00A8E8;text-decoration:none}
           <button type="button" class="chip" onclick="pickArea('Sapele Road')">Sapele Road</button>
         </div>
         <input type="text" id="addr" placeholder="Tap an area above or type street/house no...">
-        <div id="addrErr" class="err-msg">Please tap an area chip or enter your delivery address.</div>
+        <div id="addrErr" class="err-msg">Please complete your street or house number after the area name.</div>
       </div>
 
       <label class="lbl">Optional Accessories:</label>
@@ -250,12 +251,12 @@ footer a{color:#00A8E8;text-decoration:none}
     <h2 style="text-align:center;color:#0047AB;margin:0 0 16px">Inside BX Energies Plant & Shop</h2>
     <div class="grid3">
       <div class="box gal">
-        <img src="plant-store.jpg" alt="BX Energies retail shop with cylinders and accessories" loading="lazy" onerror="this.src='https://placehold.co/600x400/0047AB/FFFFFF?text=Shop+%26+Accessories'">
+        <img src="plant-store.jpg" width="600" height="400" alt="BX Energies retail shop with cylinders and accessories" loading="lazy" decoding="async">
         <h3 style="font-size:1rem;margin:12px 0 4px;color:#0047AB">🛒 Mini Office & Accessories Shop</h3>
         <p style="margin:0;font-size:.88rem;color:#64748b">Walk in for brand-new cylinders, cookers, regulators, hoses, and camp burners.</p>
       </div>
       <div class="box gal">
-        <img src="plant-night.jpg" alt="BX Energies plant at night with bright lighting" loading="lazy" onerror="this.src='https://placehold.co/600x400/0B132B/4ADE80?text=Open+Until+9PM'">
+        <img src="plant-night.jpg" width="600" height="400" alt="BX Energies plant at night with bright lighting" loading="lazy" decoding="async">
         <h3 style="font-size:1rem;margin:12px 0 4px;color:#0047AB">🌙 Open Late Until 9:00 PM Daily</h3>
         <p style="margin:0;font-size:.88rem;color:#64748b">Well-lit, secure refilling forecourt with bright digital price signage at Amagba Junction.</p>
       </div>
@@ -332,6 +333,11 @@ function toggleCyl() {
   document.getElementById("cylWrap").style.display = checked ? "block" : "none";
   if (!checked) {
     document.getElementById("fillCyl").checked = false;
+  } else if (!document.getElementById("fillCyl").checked) {
+    // Buying empty cylinder only — do not charge for gas by default
+    document.getElementById("kg").value = 0;
+    document.getElementById("amt").value = 0;
+    syncPresetButtons(0);
   }
   calc();
 }
@@ -501,12 +507,16 @@ function validateOrder(e) {
     valid = false;
   }
 
-  if (isDel && !addrInput.value.trim()) {
-    e.preventDefault();
-    addrInput.classList.add("err");
-    document.getElementById("addrErr").style.display = "block";
-    addrInput.focus();
-    valid = false;
+  if (isDel) {
+    const addrVal = addrInput.value.trim();
+    // Block empty address OR incomplete chip-only value like "Amagba GRA -"
+    if (!addrVal || addrVal.endsWith("-") || addrVal.endsWith("- ")) {
+      e.preventDefault();
+      addrInput.classList.add("err");
+      document.getElementById("addrErr").style.display = "block";
+      addrInput.focus();
+      valid = false;
+    }
   }
 
   return valid;
@@ -538,4 +548,4 @@ document.addEventListener("DOMContentLoaded", () => {
 calc();
 </script>
 </body>
-    </html>
+</html>
