@@ -204,7 +204,7 @@ footer a{color:#00A8E8;text-decoration:none}
       </div>
 
       <div class="total-box">
-        <div class="t-row"><span>Gas Cost:</span><span id="gasCost">₦18,750</span></div>
+        <div class="t-row"><span id="gasLbl">Gas Cost (12.5 kg @ ₦1,500):</span><span id="gasCost">₦18,750</span></div>
         <div class="t-row" id="cylRow" style="display:none"><span id="cylLbl">New Cylinder:</span><span id="cylCost">₦0</span></div>
         <div class="t-row"><span id="delLbl">Pickup + Delivery:</span><span id="delCost">₦2,000</span></div>
         <div class="t-row" id="addRow" style="display:none"><span>Accessories:</span><span id="addCost">₦0</span></div>
@@ -215,6 +215,7 @@ footer a{color:#00A8E8;text-decoration:none}
 
       <a id="waOrderBtn" href="https://wa.me/2349038098658" target="_blank" rel="noopener noreferrer" onclick="return validateOrder(event)" class="btn" style="width:100%">📲 Send Order via WhatsApp</a>
       <button type="button" onclick="copyOrder()" id="copyBtn" class="btn-sec">📋 Copy Order Summary</button>
+      <p style="text-align:center;margin:10px 0 0;font-size:.85rem;color:#64748b">Prefer to call? <a href="tel:+2349038098658" style="color:#0047AB;font-weight:700;text-decoration:none">0903 809 8658</a></p>
     </div>
   </section>
 
@@ -338,6 +339,10 @@ function onFillToggle() {
   if (document.getElementById("fillCyl").checked) {
     applyFillKg();
   } else {
+    // Reset to empty cylinder (0 kg gas)
+    document.getElementById("kg").value = 0;
+    document.getElementById("amt").value = 0;
+    syncPresetButtons(0);
     calc();
   }
 }
@@ -350,6 +355,21 @@ function applyFillKg() {
   document.getElementById("amt").value = Math.round(kgVal * RATE);
   syncPresetButtons(kgVal);
   calc();
+}
+
+function getSelectedCylKg() {
+  if (!document.getElementById("buyCyl").checked) return null;
+  const s = document.getElementById("cylSize");
+  return parseFloat(s.options[s.selectedIndex].dataset.kg) || 0;
+}
+
+function maybeUncheckFill(currentKg) {
+  const fillEl = document.getElementById("fillCyl");
+  if (!fillEl.checked) return;
+  const cylKg = getSelectedCylKg();
+  if (cylKg === null || Math.abs(currentKg - cylKg) > 0.001) {
+    fillEl.checked = false;
+  }
 }
 
 function syncPresetButtons(kgVal) {
@@ -366,6 +386,7 @@ function setKg(v, b) {
   document.querySelectorAll(".p-btn").forEach(x => x.classList.remove("active"));
   b.classList.add("active");
   document.getElementById("kg").value = v;
+  maybeUncheckFill(v); // uncheck "Fill this cylinder" if user chose a different size
   fromKg(true); // true = already synced from button
 }
 
@@ -386,6 +407,7 @@ function fromKg(fromButton) {
   if (raw < 0) document.getElementById("kg").value = 0;
   document.getElementById("amt").value = Math.round(k * RATE);
   if (!fromButton) {
+    maybeUncheckFill(k);
     syncPresetButtons(k);
   }
   calc();
@@ -397,12 +419,14 @@ function fromAmt() {
   if (raw < 0) document.getElementById("amt").value = 0;
   const k = a / RATE;
   document.getElementById("kg").value = k.toFixed(2);
+  maybeUncheckFill(k);
   syncPresetButtons(k);
   calc();
 }
 
 function calc() {
   const g = Math.max(0, parseFloat(document.getElementById("amt").value) || 0);
+  const k = Math.max(0, parseFloat(document.getElementById("kg").value) || 0);
   let c = 0, cylTxt = "";
 
   if (document.getElementById("buyCyl").checked) {
@@ -426,10 +450,13 @@ function calc() {
   document.getElementById("addCost").innerText = "₦" + a.toLocaleString();
 
   const tot = Math.round(g + c + (isDel ? DEL : 0) + a);
+
+  // Clear, transparent gas line: "Gas Cost (12.5 kg @ ₦1,500): ₦18,750"
+  const kgDisplay = (Math.round(k * 100) / 100).toString();
+  document.getElementById("gasLbl").innerText = "Gas Cost (" + kgDisplay + " kg @ ₦1,500):";
   document.getElementById("gasCost").innerText = "₦" + Math.round(g).toLocaleString();
   document.getElementById("total").innerText = "₦" + tot.toLocaleString();
 
-  const k = Math.max(0, parseFloat(document.getElementById("kg").value) || 0);
   const ad = document.getElementById("addr").value.trim();
 
   let m = "Hello BX Energies!\nOrder: " + k + "kg Gas (NGN " + Math.round(g).toLocaleString() + ")" +
@@ -494,7 +521,12 @@ document.getElementById("addr").addEventListener("input", () => {
   calc();
 });
 
+// Ensure UI stays in sync on load (handles browser autofill / cache)
+document.addEventListener("DOMContentLoaded", () => {
+  fromKg();
+});
+
 calc();
 </script>
 </body>
-                                                             </html>
+          </html>
