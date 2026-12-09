@@ -92,6 +92,8 @@ header{background:#fff;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);d
 .status.closed{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
 .btn{background:linear-gradient(135deg,#0047AB,#00A8E8,#4ADE80);color:#fff;padding:11px 20px;border-radius:50px;text-decoration:none;font-weight:700;border:none;cursor:pointer;display:inline-block;text-align:center}
 .btn-sec{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;padding:10px 16px;border-radius:50px;font-weight:700;cursor:pointer;font-size:.88rem;width:100%;margin-top:8px}
+.btn-add{background:#0B132B;color:#fff;border:none;padding:10px 16px;border-radius:50px;font-weight:700;cursor:pointer;font-size:.9rem;width:100%;margin-top:10px}
+.btn-add:hover{background:#1e293b}
 .wrap{max-width:1080px;margin:auto;padding:24px 16px}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
 .hero-img{margin-top:18px;border-radius:16px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,71,171,.15);position:relative}
@@ -114,6 +116,13 @@ input.err{border-color:#dc2626;background:#fef2f2}
 .t-row{display:flex;justify-content:space-between;font-size:.86rem;color:#cbd5e1;margin-bottom:5px}
 .t-main{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1e293b;padding-top:8px;margin-top:6px;font-weight:800}
 .t-main span:last-child{color:#4ADE80;font-size:1.35rem}
+.perk{background:rgba(74,222,128,.15);color:#4ADE80;font-size:.78rem;font-weight:600;padding:4px 8px;border-radius:6px;margin-top:4px;display:inline-block}
+.cart-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:12px 0}
+.cart-item{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:.88rem}
+.cart-item:last-child{border-bottom:none}
+.cart-item .remove{background:#fee2e2;color:#b91c1c;border:none;border-radius:6px;padding:4px 8px;font-size:.75rem;font-weight:700;cursor:pointer;flex-shrink:0}
+.cart-empty{color:#94a3b8;font-size:.85rem;text-align:center;padding:8px}
+.welcome{background:#e0f2fe;color:#0369a1;font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:8px;margin-bottom:10px;display:none}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .box{background:#fff;padding:18px;border-radius:14px;border:1px solid #e2e8f0}
 .bulk{background:linear-gradient(135deg,#0B132B,#003d82);color:#fff;border-radius:18px;padding:24px;display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center}
@@ -149,6 +158,8 @@ footer a{color:#00A8E8;text-decoration:none}
     </div>
 
     <div class="card">
+      <div id="welcomeBadge" class="welcome">👋 Welcome back! Order #<span id="orderNum">2</span>+</div>
+
       <h2 style="font-size:1.15rem;margin:0 0 4px;color:#0B132B">Instant Refill & Cylinder Calculator (₦1,500/kg)</h2>
       <p style="font-size:.75rem;color:#64748b;margin:0 0 10px">Price last updated: 8 Dec 2026</p>
       <div class="g4">
@@ -160,11 +171,11 @@ footer a{color:#00A8E8;text-decoration:none}
       <div class="g2">
         <div>
           <label class="lbl" for="kg">Weight (KG):</label>
-          <input type="number" id="kg" value="12.5" min="0" step="0.1" oninput="fromKg()">
+          <input type="number" id="kg" value="12.5" min="0" step="0.1" oninput="fromKg()" onwheel="this.blur()">
         </div>
         <div>
           <label class="lbl" for="amt">Gas Budget (₦):</label>
-          <input type="number" id="amt" value="18750" min="0" step="500" oninput="fromAmt()">
+          <input type="number" id="amt" value="18750" min="0" step="500" oninput="fromAmt()" onwheel="this.blur()">
         </div>
       </div>
 
@@ -174,10 +185,10 @@ footer a{color:#00A8E8;text-decoration:none}
         </label>
         <div id="cylWrap" style="display:none;margin-top:8px">
           <select id="cylSize" onchange="onCylSizeChange()">
-            <option value="33000" data-kg="6" data-label="Brand-New 6kg Cylinder (Empty)">Brand-New 6kg Cylinder (Empty) (+₦33,000)</option>
-            <option value="49500" data-kg="12.5" data-label="Brand-New 12.5kg Cylinder (Empty)" selected>Brand-New 12.5kg Cylinder (Empty) (+₦49,500)</option>
-            <option value="121000" data-kg="25" data-label="Brand-New 25kg Cylinder (Empty)">Brand-New 25kg Cylinder (Empty) (+₦121,000)</option>
-            <option value="220000" data-kg="50" data-label="Brand-New 50kg Commercial Cylinder (Empty)">Brand-New 50kg Commercial Cylinder (Empty) (+₦220,000)</option>
+            <option value="33000" data-kg="6" data-label="Brand-New 6kg Cylinder">Brand-New 6kg Cylinder (Empty) (+₦33,000)</option>
+            <option value="49500" data-kg="12.5" data-label="Brand-New 12.5kg Cylinder" selected>Brand-New 12.5kg Cylinder (Empty) (+₦49,500)</option>
+            <option value="121000" data-kg="25" data-label="Brand-New 25kg Cylinder">Brand-New 25kg Cylinder (Empty) (+₦121,000)</option>
+            <option value="220000" data-kg="50" data-label="Brand-New 50kg Commercial Cylinder">Brand-New 50kg Commercial Cylinder (Empty) (+₦220,000)</option>
           </select>
           <label style="font-weight:700;color:#15803d;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:10px">
             <input type="checkbox" id="fillCyl" onchange="onFillToggle()"> Fill this cylinder
@@ -213,15 +224,31 @@ footer a{color:#00A8E8;text-decoration:none}
         <label class="addon"><input type="checkbox" id="regulator" onchange="calc()"> Gas Regulator (+₦4,500)</label>
       </div>
 
-      <div class="total-box">
+      <div class="total-box" id="previewBox">
         <div class="t-row"><span id="gasLbl">Gas Cost (12.5 kg @ ₦1,500):</span><span id="gasCost">₦18,750</span></div>
         <div class="t-row" id="cylRow" style="display:none"><span id="cylLbl">New Cylinder:</span><span id="cylCost">₦0</span></div>
         <div class="t-row"><span id="delLbl">Pickup + Delivery:</span><span id="delCost">₦2,000</span></div>
         <div class="t-row" id="addRow" style="display:none"><span>Accessories:</span><span id="addCost">₦0</span></div>
-        <div class="t-main"><span>Total Payable:</span><span id="total">₦20,750</span></div>
+        <div id="perkRow" style="display:none;margin-top:6px"></div>
+        <div class="t-main"><span>Item Total:</span><span id="itemTotal">₦20,750</span></div>
       </div>
 
-      <div id="orderErr" class="err-msg" style="margin-bottom:8px">Please select gas weight, a new cylinder, or at least one accessory before ordering.</div>
+      <button type="button" class="btn-add" onclick="addToCart()">+ Add Item to Order</button>
+
+      <div class="cart-box" id="cartBox">
+        <div style="font-weight:700;font-size:.9rem;margin-bottom:6px;color:#0B132B">Your Order (<span id="cartCount">0</span> item<span id="cartPlural">s</span>)</div>
+        <div id="cartList"><div class="cart-empty">No items yet. Configure above and click “+ Add Item to Order”.</div></div>
+        <div class="total-box" style="margin-top:10px;margin-bottom:0" id="grandBox">
+          <div class="t-row"><span>Gas Total:</span><span id="grandGas">₦0</span></div>
+          <div class="t-row" id="grandCylRow" style="display:none"><span>Cylinders:</span><span id="grandCyl">₦0</span></div>
+          <div class="t-row"><span id="grandDelLbl">Pickup + Delivery:</span><span id="grandDel">₦0</span></div>
+          <div class="t-row" id="grandAddRow" style="display:none"><span>Accessories:</span><span id="grandAdd">₦0</span></div>
+          <div id="grandPerkRow" style="margin-top:4px"></div>
+          <div class="t-main"><span>Total Payable:</span><span id="grandTotal">₦0</span></div>
+        </div>
+      </div>
+
+      <div id="orderErr" class="err-msg" style="margin-bottom:8px">Please add at least one item (gas, cylinder, or accessory) to your order.</div>
 
       <a id="waOrderBtn" href="https://wa.me/2349038098658" target="_blank" rel="noopener noreferrer" onclick="return validateOrder(event)" class="btn" style="width:100%">📲 Send Order via WhatsApp</a>
       <button type="button" onclick="copyOrder()" id="copyBtn" class="btn-sec">📋 Copy Order Summary</button>
@@ -284,17 +311,21 @@ footer a{color:#00A8E8;text-decoration:none}
 
 <script>
 const RATE = 1500;
-const DEL  = 2000;
-const WA   = "2349038098658";
+const DEL_FULL = 2000;
+const DEL_DISCOUNT = 1000;
+const WA = "2349038098658";
 const PRESETS = [6, 12.5, 25, 50];
+const LS_KEY = "bx_energies_customer";
+
 let isDel = true;
+let cart = [];
 let orderMsg = "";
 
 (function(){
   const s = document.getElementById("live-status");
   const d = new Date(new Date().toLocaleString("en-US", {timeZone: "Africa/Lagos"}));
   const h = d.getHours();
-  const day = d.getDay(); // 0 = Sunday
+  const day = d.getDay();
   const openHour = day === 0 ? 10 : 7;
 
   if (h >= openHour && h < 21) {
@@ -310,6 +341,38 @@ let orderMsg = "";
     }
   }
 })();
+
+function loadCustomer() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.address) {
+      document.getElementById("addr").value = data.address;
+    }
+    if (data.orderCount && data.orderCount >= 1) {
+      document.getElementById("welcomeBadge").style.display = "block";
+      document.getElementById("orderNum").textContent = data.orderCount + 1;
+    }
+  } catch (e) {}
+}
+
+function saveCustomer() {
+  try {
+    const addr = document.getElementById("addr").value.trim();
+    let orderCount = 0;
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const prev = JSON.parse(raw);
+      orderCount = prev.orderCount || 0;
+    }
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      address: addr,
+      orderCount: orderCount + 1,
+      lastOrder: new Date().toISOString()
+    }));
+  } catch (e) {}
+}
 
 function clearAddrErr() {
   document.getElementById("addr").classList.remove("err");
@@ -333,6 +396,13 @@ function toggleCyl() {
   document.getElementById("cylWrap").style.display = checked ? "block" : "none";
   if (!checked) {
     document.getElementById("fillCyl").checked = false;
+    // Restore default 12.5 kg if currently 0
+    const curKg = parseFloat(document.getElementById("kg").value) || 0;
+    if (curKg === 0) {
+      document.getElementById("kg").value = 12.5;
+      document.getElementById("amt").value = Math.round(12.5 * RATE);
+      syncPresetButtons(12.5);
+    }
   } else if (!document.getElementById("fillCyl").checked) {
     // Buying empty cylinder only — do not charge for gas by default
     document.getElementById("kg").value = 0;
@@ -354,7 +424,6 @@ function onFillToggle() {
   if (document.getElementById("fillCyl").checked) {
     applyFillKg();
   } else {
-    // Reset to empty cylinder (0 kg gas)
     document.getElementById("kg").value = 0;
     document.getElementById("amt").value = 0;
     syncPresetButtons(0);
@@ -401,8 +470,8 @@ function setKg(v, b) {
   document.querySelectorAll(".p-btn").forEach(x => x.classList.remove("active"));
   b.classList.add("active");
   document.getElementById("kg").value = v;
-  maybeUncheckFill(v); // uncheck "Fill this cylinder" if user chose a different size
-  fromKg(true); // true = already synced from button
+  maybeUncheckFill(v);
+  fromKg(true);
 }
 
 function setSrv(d) {
@@ -410,10 +479,9 @@ function setSrv(d) {
   document.getElementById("btnDel").classList.toggle("active", d);
   document.getElementById("btnWalk").classList.toggle("active", !d);
   document.getElementById("addrWrap").style.display = d ? "block" : "none";
-  document.getElementById("delLbl").innerText = d ? "Pickup + Delivery:" : "Plant Walk-In:";
-  document.getElementById("delCost").innerText = d ? "₦2,000" : "₦0";
   clearAddrErr();
   calc();
+  renderCart();
 }
 
 function fromKg(fromButton) {
@@ -439,96 +507,289 @@ function fromAmt() {
   calc();
 }
 
-function calc() {
-  const g = Math.max(0, parseFloat(document.getElementById("amt").value) || 0);
-  const k = Math.max(0, parseFloat(document.getElementById("kg").value) || 0);
-  let c = 0, cylTxt = "";
-
-  if (document.getElementById("buyCyl").checked) {
+function getCurrentItem() {
+  const kg = Math.max(0, parseFloat(document.getElementById("kg").value) || 0);
+  const gasCost = Math.round(kg * RATE);
+  const buyCyl = document.getElementById("buyCyl").checked;
+  let cylValue = 0, cylLabel = "", fillCyl = false, cylKg = 0;
+  if (buyCyl) {
     const s = document.getElementById("cylSize");
-    c = parseFloat(s.value) || 0;
-    cylTxt = "\nCylinder: " + s.options[s.selectedIndex].dataset.label + " (NGN " + c.toLocaleString() + ")";
+    const opt = s.options[s.selectedIndex];
+    cylValue = parseFloat(s.value) || 0;
+    cylLabel = opt.dataset.label || "New Cylinder";
+    fillCyl = document.getElementById("fillCyl").checked;
+    cylKg = parseFloat(opt.dataset.kg) || 0;
+  }
+  const accessories = [];
+  if (document.getElementById("oring").checked) accessories.push({name: "Valve O-Ring", price: 200});
+  if (document.getElementById("burner").checked) accessories.push({name: "Camp Burner", price: 3000});
+  if (document.getElementById("hose").checked) accessories.push({name: "Heavy-Duty Hose", price: 3500});
+  if (document.getElementById("regulator").checked) accessories.push({name: "Gas Regulator", price: 4500});
+  return { kg, gasCost, buyCyl, cylValue, cylLabel, fillCyl, cylKg, accessories };
+}
+
+function calc() {
+  const item = getCurrentItem();
+  const k = item.kg;
+  const g = item.gasCost;
+
+  const kgDisplay = (Math.round(k * 100) / 100).toString();
+  document.getElementById("gasLbl").innerText = "Gas Cost (" + kgDisplay + " kg @ ₦1,500):";
+  document.getElementById("gasCost").innerText = "₦" + g.toLocaleString();
+
+  if (item.buyCyl) {
     document.getElementById("cylRow").style.display = "flex";
-    document.getElementById("cylLbl").innerText = s.options[s.selectedIndex].dataset.label + ":";
-    document.getElementById("cylCost").innerText = "₦" + c.toLocaleString();
+    const filledTxt = item.fillCyl ? " (Filled)" : " (Empty)";
+    document.getElementById("cylLbl").innerText = item.cylLabel + filledTxt + ":";
+    document.getElementById("cylCost").innerText = "₦" + item.cylValue.toLocaleString();
   } else {
     document.getElementById("cylRow").style.display = "none";
   }
 
-  let a = 0, x = [];
-  if (document.getElementById("oring").checked)     { a += 200;  x.push("O-Ring"); }
-  if (document.getElementById("burner").checked)    { a += 3000; x.push("Camp Burner"); }
-  if (document.getElementById("hose").checked)      { a += 3500; x.push("Hose"); }
-  if (document.getElementById("regulator").checked) { a += 4500; x.push("Regulator"); }
-
+  let a = 0;
+  item.accessories.forEach(x => a += x.price);
   document.getElementById("addRow").style.display = a > 0 ? "flex" : "none";
   document.getElementById("addCost").innerText = "₦" + a.toLocaleString();
 
-  const tot = Math.round(g + c + (isDel ? DEL : 0) + a);
+  const delCost = isDel ? DEL_FULL : 0;
+  document.getElementById("delLbl").innerText = isDel ? "Pickup + Delivery:" : "Plant Walk-In:";
+  document.getElementById("delCost").innerText = isDel ? "₦" + DEL_FULL.toLocaleString() : "₦0";
 
-  // Clear, transparent gas line: "Gas Cost (12.5 kg @ ₦1,500): ₦18,750"
-  const kgDisplay = (Math.round(k * 100) / 100).toString();
-  document.getElementById("gasLbl").innerText = "Gas Cost (" + kgDisplay + " kg @ ₦1,500):";
-  document.getElementById("gasCost").innerText = "₦" + Math.round(g).toLocaleString();
-  document.getElementById("total").innerText = "₦" + tot.toLocaleString();
+  const perkEl = document.getElementById("perkRow");
+  let perks = [];
+  if (k >= 12.5) perks.push("Free Valve O-Ring unlocked (≥12.5 kg)");
+  if (k >= 25) perks.push("₦1,000 Delivery Discount unlocked (≥25 kg)");
+  if (perks.length) {
+    perkEl.style.display = "block";
+    perkEl.innerHTML = perks.map(p => `<span class="perk">🎁 ${p}</span>`).join(" ");
+  } else {
+    perkEl.style.display = "none";
+    perkEl.innerHTML = "";
+  }
 
-  const ad = document.getElementById("addr").value.trim();
+  const itemTot = g + item.cylValue + a;
+  document.getElementById("itemTotal").innerText = "₦" + itemTot.toLocaleString();
 
-  let m = "Hello BX Energies!\nOrder: " + k + "kg Gas (NGN " + Math.round(g).toLocaleString() + ")" +
-          cylTxt +
-          (isDel ? "\nService: Pickup + Delivery\nAddress: " + (ad || "Amagba") : "\nService: Plant Walk-In") +
-          (x.length ? "\nAdd-ons: " + x.join(", ") : "") +
-          "\nTotal: NGN " + tot.toLocaleString();
-
-  orderMsg = m;
-  document.getElementById("waOrderBtn").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
   clearOrderErr();
 }
 
+function addToCart() {
+  const item = getCurrentItem();
+  const hasGas = item.kg > 0;
+  const hasCyl = item.buyCyl;
+  const hasAcc = item.accessories.length > 0;
+  if (!hasGas && !hasCyl && !hasAcc) {
+    document.getElementById("orderErr").style.display = "block";
+    document.getElementById("orderErr").innerText = "Please select gas weight, a new cylinder, or at least one accessory before adding.";
+    return;
+  }
+  cart.push(JSON.parse(JSON.stringify(item)));
+  // Reset form to sensible default for next item
+  document.getElementById("buyCyl").checked = false;
+  document.getElementById("cylWrap").style.display = "none";
+  document.getElementById("fillCyl").checked = false;
+  document.getElementById("kg").value = 12.5;
+  document.getElementById("amt").value = Math.round(12.5 * RATE);
+  syncPresetButtons(12.5);
+  document.getElementById("oring").checked = false;
+  document.getElementById("burner").checked = false;
+  document.getElementById("hose").checked = false;
+  document.getElementById("regulator").checked = false;
+  calc();
+  renderCart();
+  clearOrderErr();
+}
+
+function removeFromCart(idx) {
+  cart.splice(idx, 1);
+  renderCart();
+}
+
+function getCartTotals() {
+  let totalKg = 0, gasSum = 0, cylSum = 0, addSum = 0;
+  const allAcc = [];
+  cart.forEach(it => {
+    totalKg += it.kg;
+    gasSum += it.gasCost;
+    cylSum += it.cylValue;
+    it.accessories.forEach(a => {
+      addSum += a.price;
+      allAcc.push(a.name);
+    });
+  });
+
+  const freeORing = totalKg >= 12.5;
+  const delDiscount = totalKg >= 25;
+  let delivery = 0;
+  if (isDel) {
+    delivery = delDiscount ? DEL_DISCOUNT : DEL_FULL;
+  }
+
+  let freeORingApplied = false;
+  if (freeORing) {
+    const hasORing = allAcc.includes("Valve O-Ring");
+    if (!hasORing) {
+      freeORingApplied = true;
+    }
+  }
+
+  const grand = gasSum + cylSum + addSum + delivery;
+  return { totalKg, gasSum, cylSum, addSum, delivery, freeORing, freeORingApplied, delDiscount, grand, allAcc };
+}
+
+function renderCart() {
+  const list = document.getElementById("cartList");
+  const countEl = document.getElementById("cartCount");
+  const pluralEl = document.getElementById("cartPlural");
+  countEl.textContent = cart.length;
+  pluralEl.textContent = cart.length === 1 ? "" : "s";
+
+  if (cart.length === 0) {
+    list.innerHTML = '<div class="cart-empty">No items yet. Configure above and click “+ Add Item to Order”.</div>';
+  } else {
+    list.innerHTML = cart.map((it, idx) => {
+      let desc = [];
+      if (it.kg > 0) desc.push(it.kg + "kg Gas (₦" + it.gasCost.toLocaleString() + ")");
+      if (it.buyCyl) {
+        const filled = it.fillCyl ? "Filled" : "Empty";
+        desc.push(it.cylLabel + " (" + filled + ") (₦" + it.cylValue.toLocaleString() + ")");
+      }
+      if (it.accessories.length) {
+        desc.push(it.accessories.map(a => a.name).join(", "));
+      }
+      return `<div class="cart-item">
+        <div><strong>#${idx + 1}</strong> ${desc.join(" + ")}</div>
+        <button type="button" class="remove" onclick="removeFromCart(${idx})">Remove</button>
+      </div>`;
+    }).join("");
+  }
+
+  const t = getCartTotals();
+  document.getElementById("grandGas").innerText = "₦" + t.gasSum.toLocaleString();
+  document.getElementById("grandCylRow").style.display = t.cylSum > 0 ? "flex" : "none";
+  document.getElementById("grandCyl").innerText = "₦" + t.cylSum.toLocaleString();
+  document.getElementById("grandDelLbl").innerText = isDel ? (t.delDiscount ? "Pickup + Delivery (discounted):" : "Pickup + Delivery:") : "Plant Walk-In:";
+  document.getElementById("grandDel").innerText = "₦" + t.delivery.toLocaleString();
+  document.getElementById("grandAddRow").style.display = t.addSum > 0 ? "flex" : "none";
+  document.getElementById("grandAdd").innerText = "₦" + t.addSum.toLocaleString();
+
+  const perkHtml = [];
+  if (t.freeORing) {
+    perkHtml.push(`<span class="perk">🎁 Free Valve O-Ring (≥12.5 kg total)</span>`);
+  }
+  if (t.delDiscount && isDel) {
+    perkHtml.push(`<span class="perk">🎁 Delivery ₦1,000 off (≥25 kg total)</span>`);
+  }
+  document.getElementById("grandPerkRow").innerHTML = perkHtml.join(" ");
+
+  document.getElementById("grandTotal").innerText = "₦" + t.grand.toLocaleString();
+
+  buildOrderMessage();
+}
+
+function buildOrderMessage() {
+  const t = getCartTotals();
+  const ad = document.getElementById("addr").value.trim();
+  let lines = ["Hello BX Energies!", "Order:"];
+
+  cart.forEach((it, idx) => {
+    let parts = [];
+    if (it.kg > 0) {
+      parts.push(it.kg + "kg Gas (NGN " + it.gasCost.toLocaleString() + ")");
+    }
+    if (it.buyCyl) {
+      const filled = it.fillCyl ? "Filled" : "Empty";
+      parts.push(it.cylLabel + " (" + filled + ") (NGN " + it.cylValue.toLocaleString() + ")");
+    }
+    if (it.accessories.length) {
+      parts.push("Add-ons: " + it.accessories.map(a => a.name).join(", "));
+    }
+    lines.push((idx + 1) + ". " + parts.join(" + "));
+  });
+
+  if (t.freeORingApplied) {
+    lines.push("Perk: Free Valve O-Ring");
+  } else if (t.freeORing) {
+    lines.push("Perk: Free Valve O-Ring (already included or eligible)");
+  }
+  if (t.delDiscount && isDel) {
+    lines.push("Perk: Delivery discounted to NGN 1,000 (≥25 kg)");
+  }
+
+  if (isDel) {
+    lines.push("Service: Pickup + Delivery");
+    lines.push("Address: " + (ad || "Amagba"));
+  } else {
+    lines.push("Service: Plant Walk-In");
+  }
+
+  lines.push("Total: NGN " + t.grand.toLocaleString());
+  orderMsg = lines.join("\n");
+  document.getElementById("waOrderBtn").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(orderMsg);
+}
+
 function hasItems() {
-  const g = Math.max(0, parseFloat(document.getElementById("amt").value) || 0);
-  const buyCyl = document.getElementById("buyCyl").checked;
-  let a = 0;
-  if (document.getElementById("oring").checked) a += 200;
-  if (document.getElementById("burner").checked) a += 3000;
-  if (document.getElementById("hose").checked) a += 3500;
-  if (document.getElementById("regulator").checked) a += 4500;
-  return g > 0 || buyCyl || a > 0;
+  return cart.length > 0;
+}
+
+function validateAddress() {
+  if (!isDel) return true;
+  const addrInput = document.getElementById("addr");
+  const addrVal = addrInput.value.trim();
+  if (!addrVal || addrVal.endsWith("-") || addrVal.endsWith("- ")) {
+    addrInput.classList.add("err");
+    document.getElementById("addrErr").style.display = "block";
+    addrInput.focus();
+    return false;
+  }
+  return true;
 }
 
 function validateOrder(e) {
-  calc();
-  const addrInput = document.getElementById("addr");
+  buildOrderMessage();
   let valid = true;
 
   if (!hasItems()) {
     e.preventDefault();
     document.getElementById("orderErr").style.display = "block";
+    document.getElementById("orderErr").innerText = "Please add at least one item (gas, cylinder, or accessory) to your order.";
     valid = false;
   }
 
-  if (isDel) {
-    const addrVal = addrInput.value.trim();
-    // Block empty address OR incomplete chip-only value like "Amagba GRA -"
-    if (!addrVal || addrVal.endsWith("-") || addrVal.endsWith("- ")) {
-      e.preventDefault();
-      addrInput.classList.add("err");
-      document.getElementById("addrErr").style.display = "block";
-      addrInput.focus();
-      valid = false;
-    }
+  if (!validateAddress()) {
+    e.preventDefault();
+    valid = false;
   }
 
+  if (valid) {
+    saveCustomer();
+  }
   return valid;
 }
 
 function copyOrder() {
-  calc();
+  buildOrderMessage();
   if (!hasItems()) {
     document.getElementById("orderErr").style.display = "block";
+    document.getElementById("orderErr").innerText = "Please add at least one item (gas, cylinder, or accessory) to your order.";
+    return;
+  }
+  if (!validateAddress()) {
     return;
   }
   navigator.clipboard.writeText(orderMsg).then(() => {
+    saveCustomer();
+    const b = document.getElementById("copyBtn");
+    b.innerText = "✅ Copied! Paste in WhatsApp (+234 903 809 8658)";
+    setTimeout(() => b.innerText = "📋 Copy Order Summary", 3000);
+  }).catch(() => {
+    const ta = document.createElement("textarea");
+    ta.value = orderMsg;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    saveCustomer();
     const b = document.getElementById("copyBtn");
     b.innerText = "✅ Copied! Paste in WhatsApp (+234 903 809 8658)";
     setTimeout(() => b.innerText = "📋 Copy Order Summary", 3000);
@@ -537,15 +798,14 @@ function copyOrder() {
 
 document.getElementById("addr").addEventListener("input", () => {
   clearAddrErr();
-  calc();
+  buildOrderMessage();
 });
 
-// Ensure UI stays in sync on load (handles browser autofill / cache)
 document.addEventListener("DOMContentLoaded", () => {
+  loadCustomer();
   fromKg();
+  renderCart();
 });
-
-calc();
 </script>
 </body>
-    </html>
+</html>
