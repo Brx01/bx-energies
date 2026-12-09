@@ -111,7 +111,10 @@ input.err{border-color:#dc2626;background:#fef2f2}
 .cyl-box{background:#f0fdf4;border:1px solid #bbf7d0;padding:10px;border-radius:10px;margin:10px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
 .chip{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:50px;cursor:pointer}
-.addon{display:flex;align-items:center;gap:6px;font-size:.82rem;background:#f8fafc;padding:8px;border-radius:8px;border:1px solid #e2e8f0;cursor:pointer}
+.addon{display:flex;align-items:center;gap:8px;font-size:.82rem;background:#f8fafc;padding:8px;border-radius:8px;border:1px solid #e2e8f0}
+.addon input[type=number]{width:56px;padding:6px 4px;text-align:center;font-size:.85rem;flex-shrink:0}
+.qty-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-row input[type=number]{width:70px;padding:8px;text-align:center}
 .total-box{background:#0B132B;color:#fff;padding:14px;border-radius:12px;margin:14px 0}
 .t-row{display:flex;justify-content:space-between;font-size:.86rem;color:#cbd5e1;margin-bottom:5px}
 .t-main{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1e293b;padding-top:8px;margin-top:6px;font-weight:800}
@@ -190,6 +193,10 @@ footer a{color:#00A8E8;text-decoration:none}
             <option value="121000" data-kg="25" data-label="Brand-New 25kg Cylinder">Brand-New 25kg Cylinder (Empty) (+₦121,000)</option>
             <option value="220000" data-kg="50" data-label="Brand-New 50kg Commercial Cylinder">Brand-New 50kg Commercial Cylinder (Empty) (+₦220,000)</option>
           </select>
+          <div class="qty-row">
+            <label class="lbl" for="qtyCyl" style="margin:0">Qty:</label>
+            <input type="number" id="qtyCyl" value="1" min="1" max="20" step="1" oninput="calc()" onwheel="this.blur()">
+          </div>
           <label style="font-weight:700;color:#15803d;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:10px">
             <input type="checkbox" id="fillCyl" onchange="onFillToggle()"> Fill this cylinder
           </label>
@@ -216,12 +223,24 @@ footer a{color:#00A8E8;text-decoration:none}
         <div id="addrErr" class="err-msg">Please complete your street or house number after the area name.</div>
       </div>
 
-      <label class="lbl">Optional Accessories:</label>
+      <label class="lbl">Optional Accessories (set qty):</label>
       <div class="g2">
-        <label class="addon"><input type="checkbox" id="oring" onchange="calc()"> Valve O-Ring (+₦200)</label>
-        <label class="addon"><input type="checkbox" id="burner" onchange="calc()"> Camp Burner (+₦3,000)</label>
-        <label class="addon"><input type="checkbox" id="hose" onchange="calc()"> Heavy-Duty Hose (+₦3,500)</label>
-        <label class="addon"><input type="checkbox" id="regulator" onchange="calc()"> Gas Regulator (+₦4,500)</label>
+        <label class="addon">
+          <input type="number" id="oringQty" min="0" max="20" value="0" oninput="calc()" onwheel="this.blur()">
+          Valve O-Ring (+₦200 ea)
+        </label>
+        <label class="addon">
+          <input type="number" id="burnerQty" min="0" max="20" value="0" oninput="calc()" onwheel="this.blur()">
+          Camp Burner (+₦3,000 ea)
+        </label>
+        <label class="addon">
+          <input type="number" id="hoseQty" min="0" max="20" value="0" oninput="calc()" onwheel="this.blur()">
+          Heavy-Duty Hose (+₦3,500 ea)
+        </label>
+        <label class="addon">
+          <input type="number" id="regulatorQty" min="0" max="20" value="0" oninput="calc()" onwheel="this.blur()">
+          Gas Regulator (+₦4,500 ea)
+        </label>
       </div>
 
       <div class="total-box" id="previewBox">
@@ -316,6 +335,7 @@ const DEL_DISCOUNT = 1000;
 const WA = "2349038098658";
 const PRESETS = [6, 12.5, 25, 50];
 const LS_KEY = "bx_energies_customer";
+const ACC_PRICES = { oring: 200, burner: 3000, hose: 3500, regulator: 4500 };
 
 let isDel = true;
 let cart = [];
@@ -396,7 +416,7 @@ function toggleCyl() {
   document.getElementById("cylWrap").style.display = checked ? "block" : "none";
   if (!checked) {
     document.getElementById("fillCyl").checked = false;
-    // Restore default 12.5 kg if currently 0
+    document.getElementById("qtyCyl").value = 1;
     const curKg = parseFloat(document.getElementById("kg").value) || 0;
     if (curKg === 0) {
       document.getElementById("kg").value = 12.5;
@@ -404,7 +424,6 @@ function toggleCyl() {
       syncPresetButtons(12.5);
     }
   } else if (!document.getElementById("fillCyl").checked) {
-    // Buying empty cylinder only — do not charge for gas by default
     document.getElementById("kg").value = 0;
     document.getElementById("amt").value = 0;
     syncPresetButtons(0);
@@ -507,11 +526,16 @@ function fromAmt() {
   calc();
 }
 
+function getQty(id) {
+  const v = parseInt(document.getElementById(id).value, 10);
+  return isNaN(v) || v < 0 ? 0 : v;
+}
+
 function getCurrentItem() {
   const kg = Math.max(0, parseFloat(document.getElementById("kg").value) || 0);
   const gasCost = Math.round(kg * RATE);
   const buyCyl = document.getElementById("buyCyl").checked;
-  let cylValue = 0, cylLabel = "", fillCyl = false, cylKg = 0;
+  let cylValue = 0, cylLabel = "", fillCyl = false, cylKg = 0, qtyCyl = 1;
   if (buyCyl) {
     const s = document.getElementById("cylSize");
     const opt = s.options[s.selectedIndex];
@@ -519,13 +543,19 @@ function getCurrentItem() {
     cylLabel = opt.dataset.label || "New Cylinder";
     fillCyl = document.getElementById("fillCyl").checked;
     cylKg = parseFloat(opt.dataset.kg) || 0;
+    qtyCyl = Math.max(1, getQty("qtyCyl"));
   }
   const accessories = [];
-  if (document.getElementById("oring").checked) accessories.push({name: "Valve O-Ring", price: 200});
-  if (document.getElementById("burner").checked) accessories.push({name: "Camp Burner", price: 3000});
-  if (document.getElementById("hose").checked) accessories.push({name: "Heavy-Duty Hose", price: 3500});
-  if (document.getElementById("regulator").checked) accessories.push({name: "Gas Regulator", price: 4500});
-  return { kg, gasCost, buyCyl, cylValue, cylLabel, fillCyl, cylKg, accessories };
+  const oq = getQty("oringQty");
+  if (oq > 0) accessories.push({ name: "Valve O-Ring", price: ACC_PRICES.oring, qty: oq });
+  const bq = getQty("burnerQty");
+  if (bq > 0) accessories.push({ name: "Camp Burner", price: ACC_PRICES.burner, qty: bq });
+  const hq = getQty("hoseQty");
+  if (hq > 0) accessories.push({ name: "Heavy-Duty Hose", price: ACC_PRICES.hose, qty: hq });
+  const rq = getQty("regulatorQty");
+  if (rq > 0) accessories.push({ name: "Gas Regulator", price: ACC_PRICES.regulator, qty: rq });
+
+  return { kg, gasCost, buyCyl, cylValue, cylLabel, fillCyl, cylKg, qtyCyl, accessories };
 }
 
 function calc() {
@@ -540,18 +570,18 @@ function calc() {
   if (item.buyCyl) {
     document.getElementById("cylRow").style.display = "flex";
     const filledTxt = item.fillCyl ? " (Filled)" : " (Empty)";
-    document.getElementById("cylLbl").innerText = item.cylLabel + filledTxt + ":";
-    document.getElementById("cylCost").innerText = "₦" + item.cylValue.toLocaleString();
+    const qtyTxt = item.qtyCyl > 1 ? item.qtyCyl + " × " : "";
+    document.getElementById("cylLbl").innerText = qtyTxt + item.cylLabel + filledTxt + ":";
+    document.getElementById("cylCost").innerText = "₦" + (item.cylValue * item.qtyCyl).toLocaleString();
   } else {
     document.getElementById("cylRow").style.display = "none";
   }
 
   let a = 0;
-  item.accessories.forEach(x => a += x.price);
+  item.accessories.forEach(x => a += x.price * x.qty);
   document.getElementById("addRow").style.display = a > 0 ? "flex" : "none";
   document.getElementById("addCost").innerText = "₦" + a.toLocaleString();
 
-  const delCost = isDel ? DEL_FULL : 0;
   document.getElementById("delLbl").innerText = isDel ? "Pickup + Delivery:" : "Plant Walk-In:";
   document.getElementById("delCost").innerText = isDel ? "₦" + DEL_FULL.toLocaleString() : "₦0";
 
@@ -567,34 +597,41 @@ function calc() {
     perkEl.innerHTML = "";
   }
 
-  const itemTot = g + item.cylValue + a;
+  const itemTot = g + (item.cylValue * item.qtyCyl) + a;
   document.getElementById("itemTotal").innerText = "₦" + itemTot.toLocaleString();
 
   clearOrderErr();
 }
 
-function addToCart() {
+function currentFormHasItems() {
   const item = getCurrentItem();
-  const hasGas = item.kg > 0;
-  const hasCyl = item.buyCyl;
-  const hasAcc = item.accessories.length > 0;
-  if (!hasGas && !hasCyl && !hasAcc) {
+  return item.kg > 0 || item.buyCyl || item.accessories.length > 0;
+}
+
+function pushCurrentToCart() {
+  const item = getCurrentItem();
+  if (!(item.kg > 0 || item.buyCyl || item.accessories.length > 0)) return false;
+  cart.push(JSON.parse(JSON.stringify(item)));
+  return true;
+}
+
+function addToCart() {
+  if (!pushCurrentToCart()) {
     document.getElementById("orderErr").style.display = "block";
     document.getElementById("orderErr").innerText = "Please select gas weight, a new cylinder, or at least one accessory before adding.";
     return;
   }
-  cart.push(JSON.parse(JSON.stringify(item)));
-  // Reset form to sensible default for next item
   document.getElementById("buyCyl").checked = false;
   document.getElementById("cylWrap").style.display = "none";
   document.getElementById("fillCyl").checked = false;
+  document.getElementById("qtyCyl").value = 1;
   document.getElementById("kg").value = 12.5;
   document.getElementById("amt").value = Math.round(12.5 * RATE);
   syncPresetButtons(12.5);
-  document.getElementById("oring").checked = false;
-  document.getElementById("burner").checked = false;
-  document.getElementById("hose").checked = false;
-  document.getElementById("regulator").checked = false;
+  document.getElementById("oringQty").value = 0;
+  document.getElementById("burnerQty").value = 0;
+  document.getElementById("hoseQty").value = 0;
+  document.getElementById("regulatorQty").value = 0;
   calc();
   renderCart();
   clearOrderErr();
@@ -607,14 +644,14 @@ function removeFromCart(idx) {
 
 function getCartTotals() {
   let totalKg = 0, gasSum = 0, cylSum = 0, addSum = 0;
-  const allAcc = [];
+  let oringQtyTotal = 0;
   cart.forEach(it => {
     totalKg += it.kg;
     gasSum += it.gasCost;
-    cylSum += it.cylValue;
+    if (it.buyCyl) cylSum += it.cylValue * (it.qtyCyl || 1);
     it.accessories.forEach(a => {
-      addSum += a.price;
-      allAcc.push(a.name);
+      addSum += a.price * a.qty;
+      if (a.name === "Valve O-Ring") oringQtyTotal += a.qty;
     });
   });
 
@@ -625,16 +662,17 @@ function getCartTotals() {
     delivery = delDiscount ? DEL_DISCOUNT : DEL_FULL;
   }
 
+  // Free O-Ring: waive cost of one when eligible and ordered
   let freeORingApplied = false;
-  if (freeORing) {
-    const hasORing = allAcc.includes("Valve O-Ring");
-    if (!hasORing) {
-      freeORingApplied = true;
-    }
+  if (freeORing && oringQtyTotal > 0) {
+    addSum = Math.max(0, addSum - ACC_PRICES.oring);
+    freeORingApplied = true;
+  } else if (freeORing) {
+    freeORingApplied = true;
   }
 
   const grand = gasSum + cylSum + addSum + delivery;
-  return { totalKg, gasSum, cylSum, addSum, delivery, freeORing, freeORingApplied, delDiscount, grand, allAcc };
+  return { totalKg, gasSum, cylSum, addSum, delivery, freeORing, freeORingApplied, delDiscount, grand, oringQtyTotal };
 }
 
 function renderCart() {
@@ -652,10 +690,12 @@ function renderCart() {
       if (it.kg > 0) desc.push(it.kg + "kg Gas (₦" + it.gasCost.toLocaleString() + ")");
       if (it.buyCyl) {
         const filled = it.fillCyl ? "Filled" : "Empty";
-        desc.push(it.cylLabel + " (" + filled + ") (₦" + it.cylValue.toLocaleString() + ")");
+        const q = it.qtyCyl || 1;
+        const qTxt = q > 1 ? q + " × " : "";
+        desc.push(qTxt + it.cylLabel + " (" + filled + ") (₦" + (it.cylValue * q).toLocaleString() + ")");
       }
       if (it.accessories.length) {
-        desc.push(it.accessories.map(a => a.name).join(", "));
+        desc.push(it.accessories.map(a => (a.qty > 1 ? a.qty + " × " : "") + a.name).join(", "));
       }
       return `<div class="cart-item">
         <div><strong>#${idx + 1}</strong> ${desc.join(" + ")}</div>
@@ -670,7 +710,7 @@ function renderCart() {
   document.getElementById("grandCyl").innerText = "₦" + t.cylSum.toLocaleString();
   document.getElementById("grandDelLbl").innerText = isDel ? (t.delDiscount ? "Pickup + Delivery (discounted):" : "Pickup + Delivery:") : "Plant Walk-In:";
   document.getElementById("grandDel").innerText = "₦" + t.delivery.toLocaleString();
-  document.getElementById("grandAddRow").style.display = t.addSum > 0 ? "flex" : "none";
+  document.getElementById("grandAddRow").style.display = t.addSum > 0 || (t.freeORing && t.oringQtyTotal > 0) ? "flex" : "none";
   document.getElementById("grandAdd").innerText = "₦" + t.addSum.toLocaleString();
 
   const perkHtml = [];
@@ -699,18 +739,22 @@ function buildOrderMessage() {
     }
     if (it.buyCyl) {
       const filled = it.fillCyl ? "Filled" : "Empty";
-      parts.push(it.cylLabel + " (" + filled + ") (NGN " + it.cylValue.toLocaleString() + ")");
+      const q = it.qtyCyl || 1;
+      const qTxt = q > 1 ? q + " × " : "";
+      parts.push(qTxt + it.cylLabel + " (" + filled + ") (NGN " + (it.cylValue * q).toLocaleString() + ")");
     }
     if (it.accessories.length) {
-      parts.push("Add-ons: " + it.accessories.map(a => a.name).join(", "));
+      parts.push("Add-ons: " + it.accessories.map(a => (a.qty > 1 ? a.qty + " × " : "") + a.name).join(", "));
     }
     lines.push((idx + 1) + ". " + parts.join(" + "));
   });
 
   if (t.freeORingApplied) {
-    lines.push("Perk: Free Valve O-Ring");
-  } else if (t.freeORing) {
-    lines.push("Perk: Free Valve O-Ring (already included or eligible)");
+    if (t.oringQtyTotal > 0) {
+      lines.push("Perk: Free Valve O-Ring (₦200 waived)");
+    } else {
+      lines.push("Perk: Free Valve O-Ring (eligible)");
+    }
   }
   if (t.delDiscount && isDel) {
     lines.push("Perk: Delivery discounted to NGN 1,000 (≥25 kg)");
@@ -732,6 +776,15 @@ function hasItems() {
   return cart.length > 0;
 }
 
+function ensureCartHasItems() {
+  if (cart.length === 0 && currentFormHasItems()) {
+    pushCurrentToCart();
+    renderCart();
+    return true;
+  }
+  return cart.length > 0;
+}
+
 function validateAddress() {
   if (!isDel) return true;
   const addrInput = document.getElementById("addr");
@@ -746,6 +799,7 @@ function validateAddress() {
 }
 
 function validateOrder(e) {
+  ensureCartHasItems();
   buildOrderMessage();
   let valid = true;
 
@@ -768,6 +822,7 @@ function validateOrder(e) {
 }
 
 function copyOrder() {
+  ensureCartHasItems();
   buildOrderMessage();
   if (!hasItems()) {
     document.getElementById("orderErr").style.display = "block";
@@ -808,4 +863,4 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 </body>
-</html>
+  </html>
