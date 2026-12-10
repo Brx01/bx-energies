@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BX Energies | Cooking Gas Refill & Delivery in Amagba & Benin City</title>
 <meta name="description" content="100% digitally metered LPG cooking gas refills at ₦1,500/kg. Brand-new cylinders, accessories & fast delivery across Amagba Junction, Amagba GRA, BIU, Limit Road & Benin City. Open daily 7am–9pm.">
-<meta name="keywords" content="cooking gas delivery Benin City, LPG gas plant Amagba, gas refill near BIU Benin, BX Energies, buy gas cylinder Benin City, cooking gas Amagba GRA, gas delivery Sapele Road Benin, LPG refill Amagba Junction, cheap cooking gas Benin, metered gas refill Edo">
+<meta name="keywords" content="cooking gas delivery Benin City, LPG gas plant Amagba, gas refill near BIU Benin, BX Energies, buy gas cylinder Benin City, cooking gas Amagba GRA, gas delivery Sapele Road Benin, LPG refill Amagba Junction, cheap cooking gas Benin, metered gas refill Edo State">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="geo.region" content="NG-ED">
 <meta name="geo.placename" content="Benin City">
@@ -82,7 +82,7 @@
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b;line-height:1.5}
 header{background:#fff;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;gap:10px;flex-wrap:wrap}
-.logo img{height:52px;width:auto;display:block;max-width:220px}
+.logo img{height:64px;width:auto;display:block;max-width:260px}
 .status{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:50px;background:#dcfce7;color:#15803d;border:1px solid #86efac}
 .status.closed{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
 .btn{background:linear-gradient(135deg,#0047AB,#00A8E8,#4ADE80);color:#fff;padding:11px 20px;border-radius:50px;text-decoration:none;font-weight:700;border:none;cursor:pointer;display:inline-block;text-align:center}
@@ -135,7 +135,7 @@ footer a{color:#00A8E8;text-decoration:none}
 .soc svg{width:16px;height:16px;fill:currentColor}
 @media(max-width:768px){
   .hero,.bulk,.g2{grid-template-columns:1fr}
-  .logo img{height:44px;max-width:180px}
+  .logo img{height:50px;max-width:200px}
 }
 </style>
 </head>
@@ -143,7 +143,7 @@ footer a{color:#00A8E8;text-decoration:none}
 
 <header>
   <a href="https://bxenergies.com.ng" class="logo" aria-label="BX Energies Home">
-    <img src="logo.png" alt="BX Energies" width="200" height="52" decoding="async" fetchpriority="high">
+    <img src="logo.png" alt="BX Energies" width="240" height="64" decoding="async" fetchpriority="high">
   </a>
   <span id="live-status" class="status">🟢 Open Now</span>
   <a href="https://wa.me/2349038098658" target="_blank" rel="noopener noreferrer" class="btn" style="padding:8px 16px;font-size:.85rem">Order Gas</a>
@@ -238,7 +238,7 @@ footer a{color:#00A8E8;text-decoration:none}
           <button type="button" class="chip" onclick="pickArea('Sapele Road')">Sapele Road</button>
         </div>
         <input type="text" id="addr" placeholder="Tap an area above or type street/house no...">
-        <div id="addrErr" class="err-msg">Please complete your street or house number after the area name.</div>
+        <div id="addrErr" class="err-msg">Please add your street or house number (e.g. Amagba GRA - House 12).</div>
       </div>
 
       <label class="lbl">Optional Accessories:</label>
@@ -360,6 +360,7 @@ const PRESETS = [6, 12.5, 25, 50];
 const LS_KEY = "bx_energies_customer";
 const ACC_PRICES = { oring: 200, burner: 3000, hose: 3500, regulator: 4500 };
 const QTY_MAX = 20;
+const AREA_NAMES = ["amagba junction","amagba gra","biu axis","limit road","aruogba","sapele road","amagba","benin city","benin"];
 
 let isDel = true;
 let orderMsg = "";
@@ -589,7 +590,6 @@ function getCurrentItem() {
   const kg = Math.max(0, parseFloat(document.getElementById("kg").value) || 0);
   let gasCost = Math.round(kg * RATE);
 
-  // Prefer the exact amount the user typed (fixes ₦10,000 → ₦10,005 issue)
   if (amtIsSource) {
     const typed = parseFloat(document.getElementById("amt").value) || 0;
     if (typed > 0 && Math.abs(gasCost - typed) <= 10) {
@@ -621,8 +621,30 @@ function getCurrentItem() {
 
 function calc() {
   const item = getCurrentItem();
-  const k = item.kg;
-  const g = item.gasCost;
+  let k = item.kg;
+  let g = item.gasCost;
+
+  // Auto-apply free O-Ring when eligible (≥ 12.5 kg)
+  if (k >= 12.5 && getQty("oringQty") === 0) {
+    setQty("oringQty", 1);
+  }
+
+  // Re-fetch after possible auto-apply
+  const oq = getQty("oringQty");
+  let a = 0;
+  let oringQty = 0;
+  if (oq > 0) { a += ACC_PRICES.oring * oq; oringQty = oq; }
+  const bq = getQty("burnerQty");
+  if (bq > 0) a += ACC_PRICES.burner * bq;
+  const hq = getQty("hoseQty");
+  if (hq > 0) a += ACC_PRICES.hose * hq;
+  const rq = getQty("regulatorQty");
+  if (rq > 0) a += ACC_PRICES.regulator * rq;
+
+  const freeORing = k >= 12.5;
+  if (freeORing && oringQty > 0) {
+    a = Math.max(0, a - ACC_PRICES.oring);
+  }
 
   const kgDisplay = (Math.round(k * 100) / 100).toString();
   document.getElementById("gasLbl").innerText = "Gas Cost (" + kgDisplay + " kg @ ₦1,500):";
@@ -636,18 +658,6 @@ function calc() {
     document.getElementById("cylCost").innerText = "₦" + (item.cylValue * item.qtyCyl).toLocaleString();
   } else {
     document.getElementById("cylRow").style.display = "none";
-  }
-
-  let a = 0;
-  let oringQty = 0;
-  item.accessories.forEach(x => {
-    a += x.price * x.qty;
-    if (x.name === "Valve O-Ring") oringQty += x.qty;
-  });
-
-  const freeORing = k >= 12.5;
-  if (freeORing && oringQty > 0) {
-    a = Math.max(0, a - ACC_PRICES.oring);
   }
 
   document.getElementById("addRow").style.display = a > 0 || (freeORing && oringQty > 0) ? "flex" : "none";
@@ -698,9 +708,12 @@ function calc() {
     const qTxt = item.qtyCyl > 1 ? item.qtyCyl + " × " : "";
     parts.push(qTxt + item.cylLabel + " (" + filled + ") (NGN " + (item.cylValue * item.qtyCyl).toLocaleString() + ")");
   }
-  if (item.accessories.length) {
-    parts.push("Add-ons: " + item.accessories.map(a => (a.qty > 1 ? a.qty + " × " : "") + a.name).join(", "));
-  }
+  const accList = [];
+  if (oringQty > 0) accList.push((oringQty > 1 ? oringQty + " × " : "") + "Valve O-Ring");
+  if (bq > 0) accList.push((bq > 1 ? bq + " × " : "") + "Camp Burner");
+  if (hq > 0) accList.push((hq > 1 ? hq + " × " : "") + "Heavy-Duty Hose");
+  if (rq > 0) accList.push((rq > 1 ? rq + " × " : "") + "Gas Regulator");
+  if (accList.length) parts.push("Add-ons: " + accList.join(", "));
   if (parts.length) lines.push(parts.join(" + "));
 
   if (freeORing && oringQty > 0) lines.push("Perk: Free Valve O-Ring (NGN 200 waived)");
@@ -723,14 +736,18 @@ function calc() {
 
 function hasItems() {
   const item = getCurrentItem();
-  return item.kg > 0 || item.buyCyl || item.accessories.length > 0;
+  return item.kg > 0 || item.buyCyl || item.accessories.length > 0 || getQty("oringQty") > 0;
 }
 
 function validateAddress() {
   if (!isDel) return true;
   const addrInput = document.getElementById("addr");
   const addrVal = addrInput.value.trim();
-  if (!addrVal || addrVal.endsWith("-") || addrVal.endsWith("- ")) {
+  const lower = addrVal.toLowerCase().replace(/\s+/g, " ");
+
+  // Reject empty, trailing hyphen, or just an area name without street/house
+  const isJustArea = AREA_NAMES.some(a => lower === a || lower === a + " -" || lower === a + " - ");
+  if (!addrVal || addrVal.endsWith("-") || addrVal.endsWith("- ") || isJustArea || addrVal.length < 10) {
     addrInput.classList.add("err");
     document.getElementById("addrErr").style.display = "block";
     addrInput.focus();
