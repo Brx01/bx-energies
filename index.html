@@ -14,7 +14,7 @@
 <meta name="author" content="BX Energies Nigeria">
 <link rel="canonical" href="https://bxenergies.com.ng">
 <link rel="preload" href="logo.png" as="image" type="image/png" fetchpriority="high">
-<link rel="preload" href="plant-day.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="plant-day.jpg" as="image" type="image/jpeg" fetchpriority="high">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
@@ -127,7 +127,7 @@ input.err{border-color:#dc2626;background:#fef2f2}
 .box{background:#fff;padding:18px;border-radius:14px;border:1px solid #e2e8f0}
 .bulk{background:linear-gradient(135deg,#0B132B,#003d82);color:#fff;border-radius:18px;padding:24px;display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center}
 .tag{display:inline-block;background:rgba(255,255,255,.12);color:#4ADE80;font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:50px;margin:4px 4px 0 0}
-.gal img{width:100%;height:210px;object-fit:cover;border-radius:12px;display:block;background:#e2e8f0;aspect-ratio:3/2}
+.gal img{width:100%;height:210px;object-fit:cover;border-radius:12px;display:block;background:#e2e8f0;aspect-ratio:3/2;content-visibility:auto}
 footer{background:#060B19;color:#94a3b8;padding:32px 16px;text-align:center;margin-top:30px;font-size:.9rem}
 footer a{color:#00A8E8;text-decoration:none}
 .soc{display:flex;justify-content:center;gap:14px;margin-top:14px}
@@ -144,7 +144,7 @@ footer a{color:#00A8E8;text-decoration:none}
 
 <header>
   <a href="https://bxenergies.com.ng" class="logo" aria-label="BX Energies Home">
-    <img src="logo.png" alt="BX Energies" width="280" height="72" decoding="async" fetchpriority="high">
+    <img src="logo.png" alt="BX Energies" width="280" height="72" decoding="async" fetchpriority="high" loading="eager">
   </a>
   <span id="live-status" class="status">🟢 Open Now</span>
 </header>
@@ -157,7 +157,7 @@ footer a{color:#00A8E8;text-decoration:none}
       <p style="color:#64748b">100% digitally metered LPG refills, brand-new cylinders & accessories, and free home safety leak checks. Open Mon–Sat (7am–9pm) & Sun (10am–9pm).</p>
       <a href="https://wa.me/2349038098658?text=Hello%20BX%20Energies%2C%20I%27d%20like%20to%20place%20a%20gas%20order." target="_blank" rel="noopener noreferrer" class="btn">📲 Chat on WhatsApp</a>
       <div class="hero-img">
-        <img src="plant-day.jpg" width="600" height="400" alt="BX Energies LPG plant at Amagba Junction, Benin City – 1.5MT digitally metered cooking gas facility" decoding="async" fetchpriority="high">
+        <img src="plant-day.jpg" width="600" height="400" alt="BX Energies LPG plant at Amagba Junction, Benin City – 1.5MT digitally metered cooking gas facility" decoding="async" fetchpriority="high" loading="eager">
         <span class="badge">🏭 1.5MT Plant • Amagba Junction</span>
       </div>
     </div>
@@ -320,12 +320,12 @@ footer a{color:#00A8E8;text-decoration:none}
     <h2 style="text-align:center;color:#0047AB;margin:0 0 16px">Inside BX Energies Plant & Shop</h2>
     <div class="grid3">
       <div class="box gal">
-        <img src="plant-store.jpg" width="600" height="400" alt="BX Energies retail shop with brand-new LPG cylinders, regulators, hoses and camp burners" loading="lazy" decoding="async">
+        <img src="plant-store.jpg" width="600" height="400" alt="BX Energies retail shop with brand-new LPG cylinders, regulators, hoses and camp burners" loading="lazy" decoding="async" fetchpriority="low">
         <h3 style="font-size:1rem;margin:12px 0 4px;color:#0047AB">🛒 Mini Office & Accessories Shop</h3>
         <p style="margin:0;font-size:.88rem;color:#64748b">Walk in for brand-new cylinders, cookers, regulators, hoses, and camp burners.</p>
       </div>
       <div class="box gal">
-        <img src="plant-night.jpg" width="600" height="400" alt="BX Energies LPG plant at night with bright lighting and digital price signage at Amagba Junction" loading="lazy" decoding="async">
+        <img src="plant-night.jpg" width="600" height="400" alt="BX Energies LPG plant at night with bright lighting and digital price signage at Amagba Junction" loading="lazy" decoding="async" fetchpriority="low">
         <h3 style="font-size:1rem;margin:12px 0 4px;color:#0047AB">🌙 Open Late Until 9:00 PM Daily</h3>
         <p style="margin:0;font-size:.88rem;color:#64748b">Well-lit, secure refilling forecourt with bright digital price signage at Amagba Junction.</p>
       </div>
