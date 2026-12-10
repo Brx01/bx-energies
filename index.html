@@ -13,6 +13,7 @@
 <meta name="ICBM" content="6.3350, 5.6037">
 <meta name="author" content="BX Energies Nigeria">
 <link rel="canonical" href="https://bxenergies.com.ng">
+<link rel="preload" href="logo.png" as="image" type="image/png" fetchpriority="high">
 <link rel="preload" href="plant-day.jpg" as="image" fetchpriority="high">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -80,8 +81,8 @@
 <style>
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b;line-height:1.5}
-header{background:#fff;padding:10px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;gap:8px;flex-wrap:wrap}
-.logo img{height:40px;width:auto;display:block}
+header{background:#fff;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;gap:10px;flex-wrap:wrap}
+.logo img{height:52px;width:auto;display:block;max-width:220px}
 .status{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:50px;background:#dcfce7;color:#15803d;border:1px solid #86efac}
 .status.closed{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
 .btn{background:linear-gradient(135deg,#0047AB,#00A8E8,#4ADE80);color:#fff;padding:11px 20px;border-radius:50px;text-decoration:none;font-weight:700;border:none;cursor:pointer;display:inline-block;text-align:center}
@@ -132,14 +133,17 @@ footer a{color:#00A8E8;text-decoration:none}
 .soc{display:flex;justify-content:center;gap:14px;margin-top:14px}
 .soc a{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);color:#e2e8f0;padding:8px 16px;border-radius:50px;font-size:.85rem;font-weight:600;border:1px solid rgba(255,255,255,.12)}
 .soc svg{width:16px;height:16px;fill:currentColor}
-@media(max-width:768px){.hero,.bulk,.g2{grid-template-columns:1fr}.logo img{height:34px}}
+@media(max-width:768px){
+  .hero,.bulk,.g2{grid-template-columns:1fr}
+  .logo img{height:44px;max-width:180px}
+}
 </style>
 </head>
 <body>
 
 <header>
   <a href="https://bxenergies.com.ng" class="logo" aria-label="BX Energies Home">
-    <img src="logo.png" alt="BX Energies" height="40" width="auto">
+    <img src="logo.png" alt="BX Energies" width="200" height="52" decoding="async" fetchpriority="high">
   </a>
   <span id="live-status" class="status">🟢 Open Now</span>
   <a href="https://wa.me/2349038098658" target="_blank" rel="noopener noreferrer" class="btn" style="padding:8px 16px;font-size:.85rem">Order Gas</a>
@@ -359,6 +363,7 @@ const QTY_MAX = 20;
 
 let isDel = true;
 let orderMsg = "";
+let amtIsSource = false;
 
 (function () {
   const s = document.getElementById("live-status");
@@ -504,6 +509,7 @@ function applyFillKg() {
   const totalKg = kgVal * qty;
   document.getElementById("kg").value = totalKg;
   document.getElementById("amt").value = Math.round(totalKg * RATE);
+  amtIsSource = false;
   syncPresetButtons(totalKg);
   calc();
 }
@@ -540,6 +546,7 @@ function setKg(v, b) {
   document.querySelectorAll(".p-btn").forEach(x => x.classList.remove("active"));
   b.classList.add("active");
   document.getElementById("kg").value = v;
+  amtIsSource = false;
   maybeUncheckFill(v);
   fromKg(true);
 }
@@ -554,6 +561,7 @@ function setSrv(d) {
 }
 
 function fromKg(fromButton) {
+  amtIsSource = false;
   const raw = parseFloat(document.getElementById("kg").value);
   const k = isNaN(raw) ? 0 : Math.max(0, raw);
   if (raw < 0) document.getElementById("kg").value = 0;
@@ -566,6 +574,7 @@ function fromKg(fromButton) {
 }
 
 function fromAmt() {
+  amtIsSource = true;
   const raw = parseFloat(document.getElementById("amt").value);
   const a = isNaN(raw) ? 0 : Math.max(0, raw);
   if (raw < 0) document.getElementById("amt").value = 0;
@@ -578,7 +587,16 @@ function fromAmt() {
 
 function getCurrentItem() {
   const kg = Math.max(0, parseFloat(document.getElementById("kg").value) || 0);
-  const gasCost = Math.round(kg * RATE);
+  let gasCost = Math.round(kg * RATE);
+
+  // Prefer the exact amount the user typed (fixes ₦10,000 → ₦10,005 issue)
+  if (amtIsSource) {
+    const typed = parseFloat(document.getElementById("amt").value) || 0;
+    if (typed > 0 && Math.abs(gasCost - typed) <= 10) {
+      gasCost = Math.round(typed);
+    }
+  }
+
   const buyCyl = document.getElementById("buyCyl").checked;
   let cylValue = 0, cylLabel = "", fillCyl = false, qtyCyl = 1;
   if (buyCyl) {
@@ -797,4 +815,4 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 </body>
-</html>
+  </html>
