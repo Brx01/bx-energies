@@ -81,58 +81,97 @@
 <style>
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;background:#f8fafc;color:#1e293b;line-height:1.5}
-header{background:#fff;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;gap:12px}
+body.night-mode{background:#0f172a}
+header{background:#fff;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;gap:12px;transition:background .4s}
+body.night-mode header{background:#0B132B;box-shadow:0 2px 16px rgba(0,0,0,.4)}
 .logo img{height:72px;width:auto;display:block;max-width:300px}
-.status{font-size:.75rem;font-weight:700;padding:5px 12px;border-radius:50px;background:#dcfce7;color:#15803d;border:1px solid #86efac;white-space:nowrap}
+.status{font-size:.75rem;font-weight:700;padding:5px 12px;border-radius:50px;background:#dcfce7;color:#15803d;border:1px solid #86efac;white-space:nowrap;position:relative}
+.status.open::after{content:"";position:absolute;top:50%;left:8px;width:8px;height:8px;border-radius:50%;background:#22c55e;transform:translateY(-50%);animation:pulseBeacon 1.6s ease-in-out infinite}
 .status.closed{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
-.btn{background:linear-gradient(135deg,#0047AB,#00A8E8,#4ADE80);color:#fff;padding:11px 20px;border-radius:50px;text-decoration:none;font-weight:700;border:none;cursor:pointer;display:inline-block;text-align:center}
-.btn-sec{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;padding:10px 16px;border-radius:50px;font-weight:700;cursor:pointer;font-size:.88rem;width:100%;margin-top:8px}
+@keyframes pulseBeacon{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+.btn{background:linear-gradient(135deg,#0047AB,#00A8E8,#4ADE80);color:#fff;padding:11px 20px;border-radius:50px;text-decoration:none;font-weight:700;border:none;cursor:pointer;display:inline-block;text-align:center;position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.btn:hover{transform:scale(1.03);box-shadow:0 6px 20px rgba(0,168,232,.35)}
+.btn:active{transform:scale(.97)}
+.btn::after{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transition:left .55s}
+.btn:hover::after{left:120%}
+.btn-sec{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1;padding:10px 16px;border-radius:50px;font-weight:700;cursor:pointer;font-size:.88rem;width:100%;margin-top:8px;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.btn-sec:active{transform:scale(.97)}
 .wrap{max-width:1080px;margin:auto;padding:24px 16px}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.hero-img{margin-top:18px;border-radius:16px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,71,171,.15);position:relative}
+.hero-img{margin-top:18px;border-radius:16px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 20px rgba(0,71,171,.15);position:relative;transition:box-shadow .4s}
+body.night-mode .hero-img{box-shadow:0 8px 28px rgba(74,222,128,.18);border-color:#1e293b}
 .hero-img img{width:100%;height:240px;object-fit:cover;display:block;aspect-ratio:3/2}
 .badge{position:absolute;bottom:10px;left:10px;background:rgba(11,19,43,.88);color:#4ADE80;font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:50px}
-.card{background:#fff;padding:20px;border-radius:18px;box-shadow:0 8px 25px rgba(0,0,0,.08);border-top:5px solid #00A8E8}
+body.night-mode .badge{background:rgba(74,222,128,.15);color:#4ADE80;border:1px solid rgba(74,222,128,.3)}
+.card{background:#fff;padding:20px;border-radius:18px;box-shadow:0 8px 25px rgba(0,0,0,.08);border-top:5px solid #00A8E8;transition:background .4s,box-shadow .4s}
+body.night-mode .card{background:#1e293b;box-shadow:0 8px 30px rgba(0,0,0,.4);color:#e2e8f0}
 .promo{background:linear-gradient(135deg,#0B132B,#003d82);color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:.84rem}
 .promo strong{color:#4ADE80;display:block;margin-bottom:6px;font-size:.9rem}
 .promo ul{margin:0;padding-left:18px}
 .promo li{margin-bottom:3px}
 .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.p-btn,.s-btn{padding:8px 4px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;font-weight:700;cursor:pointer;font-size:.84rem}
-.p-btn.active,.s-btn.active{background:#e0f2fe;border-color:#00A8E8;color:#0056D2}
+.p-btn,.s-btn{padding:8px 4px;border:1px solid #cbd5e1;background:#fff;border-radius:8px;font-weight:700;cursor:pointer;font-size:.84rem;transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+.p-btn:hover,.s-btn:hover{transform:translateY(-2px)}
+.p-btn:active,.s-btn:active{transform:scale(.96)}
+.p-btn.active,.s-btn.active{background:#e0f2fe;border-color:#00A8E8;color:#0056D2;box-shadow:0 0 0 3px rgba(0,168,232,.2)}
+body.night-mode .p-btn,body.night-mode .s-btn{background:#334155;border-color:#475569;color:#e2e8f0}
+body.night-mode .p-btn.active,body.night-mode .s-btn.active{background:#0c4a6e;border-color:#00A8E8;color:#7dd3fc}
 label.lbl{display:block;font-size:.85rem;font-weight:700;color:#334155;margin:8px 0 4px}
-input[type=number],input[type=text],select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:.95rem;background:#fff}
+body.night-mode label.lbl{color:#94a3b8}
+input[type=number],input[type=text],select{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:.95rem;background:#fff;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:none;border-color:#00A8E8;box-shadow:0 0 0 3px rgba(0,168,232,.15)}
+body.night-mode input[type=number],body.night-mode input[type=text],body.night-mode select{background:#0f172a;border-color:#475569;color:#e2e8f0}
 input.err{border-color:#dc2626;background:#fef2f2}
 .err-msg{color:#dc2626;font-size:.78rem;font-weight:600;margin-top:4px;display:none}
 .helper{font-size:.78rem;color:#64748b;margin-top:6px;display:none}
-.cyl-box{background:#f0fdf4;border:1px solid #bbf7d0;padding:10px;border-radius:10px;margin:10px 0}
+.cyl-box{background:#f0fdf4;border:1px solid #bbf7d0;padding:10px;border-radius:10px;margin:10px 0;transition:background .3s}
+body.night-mode .cyl-box{background:#064e3b;border-color:#065f46}
+#cylWrap{max-height:0;overflow:hidden;opacity:0;transition:max-height .4s cubic-bezier(.34,1.2,.64,1),opacity .3s,margin .3s}
+#cylWrap.open{max-height:280px;opacity:1;margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
-.chip{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:50px;cursor:pointer}
-.addon{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.82rem;background:#f8fafc;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0}
-.stepper{display:inline-flex;align-items:center;gap:0;border-radius:8px;overflow:hidden;border:1px solid #00A8E8;background:#fff;flex-shrink:0}
-.stepper button{width:32px;height:32px;border:none;background:linear-gradient(135deg,#0047AB,#00A8E8);color:#fff;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
-.stepper button:active{opacity:.85}
+.chip{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:50px;cursor:pointer;transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+.chip:hover{transform:translateY(-1px)}
+.chip:active{transform:scale(.95)}
+.chip.active{background:#e0f2fe;border-color:#00A8E8;color:#0056D2;box-shadow:0 0 0 2px rgba(0,168,232,.25)}
+body.night-mode .chip{background:#334155;border-color:#475569;color:#cbd5e1}
+body.night-mode .chip.active{background:#0c4a6e;border-color:#00A8E8;color:#7dd3fc}
+.addon{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.82rem;background:#f8fafc;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;transition:all .3s cubic-bezier(.34,1.2,.64,1)}
+.addon.selected{background:#e0f2fe;border-color:#00A8E8;box-shadow:0 0 0 2px rgba(0,168,232,.15)}
+body.night-mode .addon{background:#1e293b;border-color:#334155;color:#e2e8f0}
+body.night-mode .addon.selected{background:#0c4a6e;border-color:#00A8E8}
+.stepper{display:inline-flex;align-items:center;gap:0;border-radius:8px;overflow:hidden;border:1px solid #00A8E8;background:#fff;flex-shrink:0;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.stepper:active{transform:scale(1.06)}
+.stepper button{width:32px;height:32px;border:none;background:linear-gradient(135deg,#0047AB,#00A8E8);color:#fff;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;padding:0;transition:opacity .15s}
+.stepper button:active{opacity:.8}
 .stepper button:disabled{background:#cbd5e1;cursor:not-allowed;opacity:.7}
 .stepper .val{min-width:36px;text-align:center;font-weight:700;font-size:.9rem;color:#0B132B;padding:0 4px}
+body.night-mode .stepper .val{color:#e2e8f0;background:#0f172a}
 .qty-row{display:flex;align-items:center;gap:10px;margin-top:8px}
-.total-box{background:#0B132B;color:#fff;padding:14px;border-radius:12px;margin:14px 0}
+.total-box{background:rgba(11,19,43,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;padding:16px;border-radius:14px;margin:14px 0;border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 32px rgba(0,0,0,.25)}
 .t-row{display:flex;justify-content:space-between;font-size:.86rem;color:#cbd5e1;margin-bottom:5px}
-.t-main{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1e293b;padding-top:8px;margin-top:6px;font-weight:800}
-.t-main span:last-child{color:#4ADE80;font-size:1.35rem}
+.t-main{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.1);padding-top:10px;margin-top:8px;font-weight:800}
+.t-main span:last-child{color:#4ADE80;font-size:1.4rem;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.t-main span:last-child.pop{animation:pricePop .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pricePop{0%{transform:scale(1)}35%{transform:scale(1.18);color:#86efac;text-shadow:0 0 12px rgba(74,222,128,.5)}100%{transform:scale(1)}}
 .strike{text-decoration:line-through;opacity:.7;margin-right:6px;font-size:.8rem}
 .perk{background:rgba(74,222,128,.15);color:#4ADE80;font-size:.78rem;font-weight:600;padding:4px 8px;border-radius:6px;margin-top:4px;display:inline-block}
 .welcome{background:#e0f2fe;color:#0369a1;font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:8px;margin-bottom:10px;display:none}
+body.night-mode .welcome{background:#0c4a6e;color:#7dd3fc}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.box{background:#fff;padding:18px;border-radius:14px;border:1px solid #e2e8f0}
+.box{background:#fff;padding:18px;border-radius:14px;border:1px solid #e2e8f0;transition:background .4s,border-color .4s}
+body.night-mode .box{background:#1e293b;border-color:#334155;color:#e2e8f0}
 .bulk{background:linear-gradient(135deg,#0B132B,#003d82);color:#fff;border-radius:18px;padding:24px;display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center}
 .tag{display:inline-block;background:rgba(255,255,255,.12);color:#4ADE80;font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:50px;margin:4px 4px 0 0}
 .gal img{width:100%;height:210px;object-fit:cover;border-radius:12px;display:block;background:#e2e8f0;aspect-ratio:3/2;content-visibility:auto}
 footer{background:#060B19;color:#94a3b8;padding:32px 16px;text-align:center;margin-top:30px;font-size:.9rem}
 footer a{color:#00A8E8;text-decoration:none}
 .soc{display:flex;justify-content:center;gap:14px;margin-top:14px}
-.soc a{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);color:#e2e8f0;padding:8px 16px;border-radius:50px;font-size:.85rem;font-weight:600;border:1px solid rgba(255,255,255,.12)}
+.soc a{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);color:#e2e8f0;padding:8px 16px;border-radius:50px;font-size:.85rem;font-weight:600;border:1px solid rgba(255,255,255,.12);transition:transform .2s}
+.soc a:hover{transform:translateY(-2px)}
 .soc svg{width:16px;height:16px;fill:currentColor}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
 @media(max-width:768px){
   .hero,.bulk,.g2{grid-template-columns:1fr}
   .logo img{height:56px;max-width:220px}
@@ -158,7 +197,7 @@ footer a{color:#00A8E8;text-decoration:none}
       <a href="https://wa.me/2349038098658?text=Hello%20BX%20Energies%2C%20I%27d%20like%20to%20place%20a%20gas%20order." target="_blank" rel="noopener noreferrer" class="btn">📲 Chat on WhatsApp</a>
       <div class="hero-img">
         <img src="plant-day.jpg" width="600" height="400" alt="BX Energies LPG plant at Amagba Junction, Benin City – 1.5MT digitally metered cooking gas facility" decoding="async" fetchpriority="high" loading="eager">
-        <span class="badge">🏭 1.5MT Plant • Amagba Junction</span>
+        <span class="badge" id="heroBadge">🏭 1.5MT Plant • Amagba Junction</span>
       </div>
     </div>
 
@@ -198,7 +237,7 @@ footer a{color:#00A8E8;text-decoration:none}
         <label style="font-weight:700;color:#15803d;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:6px">
           <input type="checkbox" id="buyCyl" onchange="toggleCyl()"> Need a Brand-New Cylinder?
         </label>
-        <div id="cylWrap" style="display:none;margin-top:8px">
+        <div id="cylWrap">
           <select id="cylSize" onchange="onCylSizeChange()">
             <option value="33000" data-kg="6" data-label="Brand-New 6kg Cylinder">Brand-New 6kg Cylinder (Empty) (+₦33,000)</option>
             <option value="49500" data-kg="12.5" data-label="Brand-New 12.5kg Cylinder" selected>Brand-New 12.5kg Cylinder (Empty) (+₦49,500)</option>
@@ -229,13 +268,13 @@ footer a{color:#00A8E8;text-decoration:none}
 
       <div id="addrWrap">
         <label class="lbl" for="addr">Your Estate / Street:</label>
-        <div class="chips">
-          <button type="button" class="chip" onclick="pickArea('Amagba Junction')">Amagba Junction</button>
-          <button type="button" class="chip" onclick="pickArea('Amagba GRA')">Amagba GRA</button>
-          <button type="button" class="chip" onclick="pickArea('BIU Axis')">BIU Axis</button>
-          <button type="button" class="chip" onclick="pickArea('Limit Road')">Limit Road</button>
-          <button type="button" class="chip" onclick="pickArea('Aruogba')">Aruogba</button>
-          <button type="button" class="chip" onclick="pickArea('Sapele Road')">Sapele Road</button>
+        <div class="chips" id="areaChips">
+          <button type="button" class="chip" data-area="Amagba Junction" onclick="pickArea('Amagba Junction')">Amagba Junction</button>
+          <button type="button" class="chip" data-area="Amagba GRA" onclick="pickArea('Amagba GRA')">Amagba GRA</button>
+          <button type="button" class="chip" data-area="BIU Axis" onclick="pickArea('BIU Axis')">BIU Axis</button>
+          <button type="button" class="chip" data-area="Limit Road" onclick="pickArea('Limit Road')">Limit Road</button>
+          <button type="button" class="chip" data-area="Aruogba" onclick="pickArea('Aruogba')">Aruogba</button>
+          <button type="button" class="chip" data-area="Sapele Road" onclick="pickArea('Sapele Road')">Sapele Road</button>
         </div>
         <input type="text" id="addr" placeholder="Tap an area above or type street/house no...">
         <div id="addrErr" class="err-msg">Please add your street or house number (e.g. Amagba GRA - House 12).</div>
@@ -243,7 +282,7 @@ footer a{color:#00A8E8;text-decoration:none}
 
       <label class="lbl">Optional Accessories:</label>
       <div class="g2">
-        <div class="addon">
+        <div class="addon" id="addon-oring">
           <span>Valve O-Ring (+₦200 each)</span>
           <div class="stepper">
             <button type="button" onclick="stepORing(-1)" aria-label="Decrease O-Ring">−</button>
@@ -252,7 +291,7 @@ footer a{color:#00A8E8;text-decoration:none}
           </div>
           <input type="hidden" id="oringQty" value="0">
         </div>
-        <div class="addon">
+        <div class="addon" id="addon-burner">
           <span>Camp Burner (+₦3,000 each)</span>
           <div class="stepper">
             <button type="button" onclick="stepQty('burnerQty',-1)" aria-label="Decrease Burner">−</button>
@@ -261,7 +300,7 @@ footer a{color:#00A8E8;text-decoration:none}
           </div>
           <input type="hidden" id="burnerQty" value="0">
         </div>
-        <div class="addon">
+        <div class="addon" id="addon-hose">
           <span>Heavy-Duty Hose (+₦3,500 each)</span>
           <div class="stepper">
             <button type="button" onclick="stepQty('hoseQty',-1)" aria-label="Decrease Hose">−</button>
@@ -270,7 +309,7 @@ footer a{color:#00A8E8;text-decoration:none}
           </div>
           <input type="hidden" id="hoseQty" value="0">
         </div>
-        <div class="addon">
+        <div class="addon" id="addon-regulator">
           <span>Gas Regulator (+₦4,500 each)</span>
           <div class="stepper">
             <button type="button" onclick="stepQty('regulatorQty',-1)" aria-label="Decrease Regulator">−</button>
@@ -299,13 +338,13 @@ footer a{color:#00A8E8;text-decoration:none}
   </section>
 
   <section class="wrap grid3">
-    <div class="box"><h3 style="margin-top:0;color:#0047AB">⚖️ Zero Under-Filling</h3><p style="margin:0">Weighed empty and re-weighed after filling on calibrated digital scales so you get exact value.</p></div>
-    <div class="box"><h3 style="margin-top:0;color:#0047AB">⚡ Fast Dispatch</h3><p style="margin:0">Rapid pickup and doorstep delivery across Amagba axis, Amagba GRA, BIU, and Benin City.</p></div>
-    <div class="box"><h3 style="margin-top:0;color:#0047AB">🛡️ Free Safety Check</h3><p style="margin:0">Complimentary regulator and hose leak inspection with every home delivery.</p></div>
+    <div class="box reveal"><h3 style="margin-top:0;color:#0047AB">⚖️ Zero Under-Filling</h3><p style="margin:0">Weighed empty and re-weighed after filling on calibrated digital scales so you get exact value.</p></div>
+    <div class="box reveal"><h3 style="margin-top:0;color:#0047AB">⚡ Fast Dispatch</h3><p style="margin:0">Rapid pickup and doorstep delivery across Amagba axis, Amagba GRA, BIU, and Benin City.</p></div>
+    <div class="box reveal"><h3 style="margin-top:0;color:#0047AB">🛡️ Free Safety Check</h3><p style="margin:0">Complimentary regulator and hose leak inspection with every home delivery.</p></div>
   </section>
 
   <section class="wrap">
-    <div class="bulk">
+    <div class="bulk reveal">
       <div>
         <span style="color:#4ADE80;font-weight:700;font-size:.82rem;text-transform:uppercase">🏢 Commercial & Bulk LPG Supply</span>
         <h2 style="margin:6px 0 8px;font-size:1.5rem">Reliable Gas Supply for Hotels, Bakeries & Restaurants</h2>
@@ -319,12 +358,12 @@ footer a{color:#00A8E8;text-decoration:none}
   <section class="wrap">
     <h2 style="text-align:center;color:#0047AB;margin:0 0 16px">Inside BX Energies Plant & Shop</h2>
     <div class="grid3">
-      <div class="box gal">
+      <div class="box gal reveal">
         <img src="plant-store.jpg" width="600" height="400" alt="BX Energies retail shop with brand-new LPG cylinders, regulators, hoses and camp burners" loading="lazy" decoding="async" fetchpriority="low">
         <h3 style="font-size:1rem;margin:12px 0 4px;color:#0047AB">🛒 Mini Office & Accessories Shop</h3>
         <p style="margin:0;font-size:.88rem;color:#64748b">Walk in for brand-new cylinders, cookers, regulators, hoses, and camp burners.</p>
       </div>
-      <div class="box gal">
+      <div class="box gal reveal">
         <img src="plant-night.jpg" width="600" height="400" alt="BX Energies LPG plant at night with bright lighting and digital price signage at Amagba Junction" loading="lazy" decoding="async" fetchpriority="low">
         <h3 style="font-size:1rem;margin:12px 0 4px;color:#0047AB">🌙 Open Late Until 9:00 PM Daily</h3>
         <p style="margin:0;font-size:.88rem;color:#64748b">Well-lit, secure refilling forecourt with bright digital price signage at Amagba Junction.</p>
@@ -362,25 +401,43 @@ const ACC_PRICES = { oring: 200, burner: 3000, hose: 3500, regulator: 4500 };
 const QTY_MAX = 20;
 const AREA_NAMES = ["amagba junction","amagba gra","biu axis","limit road","aruogba","sapele road","amagba","benin city","benin"];
 const AMT_TOLERANCE = Math.ceil(RATE * 0.005) + 1;
+const AREA_MAP = {
+  "amagba junction": "Amagba Junction",
+  "amagba gra": "Amagba GRA",
+  "biu axis": "BIU Axis",
+  "limit road": "Limit Road",
+  "aruogba": "Aruogba",
+  "sapele road": "Sapele Road"
+};
 
 let isDel = true;
 let orderMsg = "";
 let amtIsSource = false;
 let userRemovedORing = false;
+let lastTotalText = "";
 
-(function () {
+(function initTimeAndStatus() {
   const s = document.getElementById("live-status");
   const d = new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Lagos" }));
   const h = d.getHours();
   const day = d.getDay();
   const openHour = day === 0 ? 10 : 7;
-  if (h >= openHour && h < 21) {
+  const isOpen = h >= openHour && h < 21;
+
+  if (isOpen) {
     s.innerText = "🟢 Open Now • Closes 9PM";
+    s.classList.add("open");
   } else {
     s.classList.add("closed");
     if (day === 6 && h >= 21) s.innerText = "🔴 Closed • Opens 10AM Sunday";
     else if (day === 0 && h < 10) s.innerText = "🔴 Closed • Opens 10AM";
     else s.innerText = "🔴 Closed • Opens 7AM";
+  }
+
+  if (h >= 18 || h < 6) {
+    document.body.classList.add("night-mode");
+    const badge = document.getElementById("heroBadge");
+    if (badge) badge.textContent = "🌙 Night Forecourt • Open till 9PM";
   }
 })();
 
@@ -389,7 +446,10 @@ function loadCustomer() {
     const raw = localStorage.getItem(LS_KEY);
     if (!raw) return;
     const data = JSON.parse(raw);
-    if (data.address) document.getElementById("addr").value = data.address;
+    if (data.address) {
+      document.getElementById("addr").value = data.address;
+      syncChips(data.address);
+    }
     if (data.orderCount && data.orderCount >= 1) {
       document.getElementById("welcomeBadge").style.display = "block";
       document.getElementById("orderNum").textContent = data.orderCount + 1;
@@ -423,10 +483,19 @@ function clearOrderErr() {
   document.getElementById("orderErr").style.display = "none";
 }
 
+function syncChips(addrVal) {
+  const lower = (addrVal || "").toLowerCase();
+  document.querySelectorAll("#areaChips .chip").forEach(chip => {
+    const area = (chip.dataset.area || "").toLowerCase();
+    chip.classList.toggle("active", area && lower.includes(area));
+  });
+}
+
 function pickArea(a) {
   const i = document.getElementById("addr");
   i.value = a + " - ";
   clearAddrErr();
+  syncChips(a);
   calc();
   i.focus();
 }
@@ -447,6 +516,20 @@ function setQty(id, val) {
     const minusBtn = stepper.querySelector("button:first-child");
     if (minusBtn) minusBtn.disabled = n <= min;
   }
+  updateAddonSelected();
+}
+
+function updateAddonSelected() {
+  const map = [
+    ["oringQty", "addon-oring"],
+    ["burnerQty", "addon-burner"],
+    ["hoseQty", "addon-hose"],
+    ["regulatorQty", "addon-regulator"]
+  ];
+  map.forEach(([qtyId, elId]) => {
+    const el = document.getElementById(elId);
+    if (el) el.classList.toggle("selected", getQty(qtyId) > 0);
+  });
 }
 
 function stepQty(id, delta) {
@@ -473,8 +556,11 @@ function stepORing(delta) {
 
 function toggleCyl() {
   const checked = document.getElementById("buyCyl").checked;
-  document.getElementById("cylWrap").style.display = checked ? "block" : "none";
-  if (!checked) {
+  const wrap = document.getElementById("cylWrap");
+  if (checked) {
+    wrap.classList.add("open");
+  } else {
+    wrap.classList.remove("open");
     document.getElementById("fillCyl").checked = false;
     setQty("qtyCyl", 1);
     document.getElementById("emptyCylNote").style.display = "none";
@@ -485,7 +571,8 @@ function toggleCyl() {
       amtIsSource = false;
       syncPresetButtons(12.5);
     }
-  } else if (!document.getElementById("fillCyl").checked) {
+  }
+  if (checked && !document.getElementById("fillCyl").checked) {
     document.getElementById("kg").value = 0;
     document.getElementById("amt").value = 0;
     amtIsSource = false;
@@ -639,6 +726,13 @@ function getCurrentItem() {
   return { kg, gasCost, buyCyl, cylValue, cylLabel, fillCyl, qtyCyl, accessories };
 }
 
+function triggerPricePop() {
+  const el = document.getElementById("total");
+  el.classList.remove("pop");
+  void el.offsetWidth;
+  el.classList.add("pop");
+}
+
 function calc() {
   const item = getCurrentItem();
   let k = item.kg;
@@ -715,7 +809,17 @@ function calc() {
   }
 
   const tot = g + (item.cylValue * item.qtyCyl) + a + delivery;
-  document.getElementById("total").innerText = "₦" + tot.toLocaleString();
+  const totalText = "₦" + tot.toLocaleString();
+  const totalEl = document.getElementById("total");
+  if (lastTotalText && lastTotalText !== totalText) {
+    totalEl.innerText = totalText;
+    triggerPricePop();
+  } else {
+    totalEl.innerText = totalText;
+  }
+  lastTotalText = totalText;
+
+  updateAddonSelected();
 
   let lines = ["Hello BX Energies!", "Order:"];
   let parts = [];
@@ -840,8 +944,26 @@ function copyOrder() {
 
 document.getElementById("addr").addEventListener("input", () => {
   clearAddrErr();
+  syncChips(document.getElementById("addr").value);
   calc();
 });
+
+function initReveal() {
+  const els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    els.forEach(el => el.classList.add("visible"));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  els.forEach(el => io.observe(el));
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   loadCustomer();
@@ -851,7 +973,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setQty("hoseQty", 0);
   setQty("regulatorQty", 0);
   fromKg();
+  initReveal();
 });
 </script>
 </body>
-</html>
+  </html>
