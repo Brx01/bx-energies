@@ -169,8 +169,19 @@ footer a{color:#00A8E8;text-decoration:none}
 .soc a{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);color:#e2e8f0;padding:8px 16px;border-radius:50px;font-size:.85rem;font-weight:600;border:1px solid rgba(255,255,255,.12);transition:transform .2s}
 .soc a:hover{transform:translateY(-2px)}
 .soc svg{width:16px;height:16px;fill:currentColor}
+/* Scroll reveal */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
+
+body.night-mode h1{color:#e2e8f0}
+body.night-mode h2{color:#e2e8f0 !important}
+body.night-mode .card h2{color:#e2e8f0 !important}
+body.night-mode .box h3,body.night-mode .feature-h3{color:#7dd3fc !important}
+body.night-mode .section-h2{color:#7dd3fc !important}
+body.night-mode .btn-sec{background:#334155;color:#e2e8f0;border-color:#475569}
+body.night-mode .btn-sec:hover{background:#475569}
+body.night-mode p[style*="color:#64748b"]{color:#94a3b8 !important}
+
 @media(max-width:768px){
   .hero,.bulk,.g2{grid-template-columns:1fr}
   .logo img{height:56px;max-width:220px}
@@ -206,12 +217,12 @@ footer a{color:#00A8E8;text-decoration:none}
       <div class="promo">
         <strong>🎁 Current Promos</strong>
         <ul>
-          <li><strong>Free Valve O-Ring</strong> on any refill of <strong>12.5 kg or more</strong></li>
+          <li><strong>Free Valve O-Ring</strong> on any gas order of <strong>12.5 kg or more</strong></li>
           <li><strong>Delivery only ₦1,000</strong> (instead of ₦2,000) on orders of <strong>25 kg or more</strong></li>
         </ul>
       </div>
 
-      <h2 style="font-size:1.15rem;margin:0 0 4px;color:#0B132B">Instant Refill & Cylinder Calculator (₦1,500/kg)</h2>
+      <h2 style="font-size:1.15rem;margin:0 0 4px">Instant Refill & Cylinder Calculator (₦1,500/kg)</h2>
       <p style="font-size:.75rem;color:#64748b;margin:0 0 10px">Price last updated: 8 Dec 2026</p>
 
       <div class="g4">
@@ -336,9 +347,9 @@ footer a{color:#00A8E8;text-decoration:none}
   </section>
 
   <section class="wrap grid3">
-    <div class="box reveal"><h3 style="margin-top:0;color:#0047AB">⚖️ Zero Under-Filling</h3><p style="margin:0">Weighed empty and re-weighed after filling on calibrated digital scales so you get exact value.</p></div>
-    <div class="box reveal"><h3 style="margin-top:0;color:#0047AB">⚡ Fast Dispatch</h3><p style="margin:0">Rapid pickup and doorstep delivery across Amagba axis, Amagba GRA, BIU, and Benin City.</p></div>
-    <div class="box reveal"><h3 style="margin-top:0;color:#0047AB">🛡️ Free Safety Check</h3><p style="margin:0">Complimentary regulator and hose leak inspection with every home delivery.</p></div>
+    <div class="box reveal"><h3 style="margin-top:0;color:#0047AB" class="feature-h3">⚖️ Zero Under-Filling</h3><p style="margin:0">Weighed empty and re-weighed after filling on calibrated digital scales so you get exact value.</p></div>
+    <div class="box reveal"><h3 style="margin-top:0;color:#0047AB" class="feature-h3">⚡ Fast Dispatch</h3><p style="margin:0">Rapid pickup and doorstep delivery across Amagba axis, Amagba GRA, BIU, and Benin City.</p></div>
+    <div class="box reveal"><h3 style="margin-top:0;color:#0047AB" class="feature-h3">🛡️ Free Safety Check</h3><p style="margin:0">Complimentary regulator and hose leak inspection with every home delivery.</p></div>
   </section>
 
   <section class="wrap">
@@ -354,16 +365,16 @@ footer a{color:#00A8E8;text-decoration:none}
   </section>
 
   <section class="wrap">
-    <h2 style="text-align:center;color:#0047AB;margin:0 0 16px">Inside BX Energies Plant & Shop</h2>
+    <h2 style="text-align:center;color:#0047AB;margin:0 0 16px" class="section-h2">Inside BX Energies Plant & Shop</h2>
     <div class="grid3">
       <div class="box gal reveal">
         <img src="plant-store.jpg" width="600" height="400" alt="BX Energies retail shop with brand-new LPG cylinders, regulators, hoses and camp burners" loading="lazy" decoding="async" fetchpriority="low">
-        <h3 style="font-size:1rem;margin:12px 0 4px;color:#0047AB">🛒 Mini Office & Accessories Shop</h3>
+        <h3 style="font-size:1rem;margin:12px 0 4px;color:#0047AB" class="feature-h3">🛒 Mini Office & Accessories Shop</h3>
         <p style="margin:0;font-size:.88rem;color:#64748b">Walk in for brand-new cylinders, cookers, regulators, hoses, and camp burners.</p>
       </div>
       <div class="box gal reveal">
         <img src="plant-night.jpg" width="600" height="400" alt="BX Energies LPG plant at night with bright lighting and digital price signage at Amagba Junction" loading="lazy" decoding="async" fetchpriority="low">
-        <h3 style="font-size:1rem;margin:12px 0 4px;color:#0047AB">🌙 Open Late Until 9:00 PM Daily</h3>
+        <h3 style="font-size:1rem;margin:12px 0 4px;color:#0047AB" class="feature-h3">🌙 Open Late Until 9:00 PM Daily</h3>
         <p style="margin:0;font-size:.88rem;color:#64748b">Well-lit, secure refilling forecourt with bright digital price signage at Amagba Junction.</p>
       </div>
     </div>
@@ -399,19 +410,11 @@ const ACC_PRICES = { oring: 200, burner: 3000, hose: 3500, regulator: 4500 };
 const QTY_MAX = 20;
 const AREA_NAMES = ["amagba junction","amagba gra","biu axis","limit road","aruogba","sapele road","amagba","benin city","benin"];
 const AMT_TOLERANCE = Math.ceil(RATE * 0.005) + 1;
-const AREA_MAP = {
-  "amagba junction": "Amagba Junction",
-  "amagba gra": "Amagba GRA",
-  "biu axis": "BIU Axis",
-  "limit road": "Limit Road",
-  "aruogba": "Aruogba",
-  "sapele road": "Sapele Road"
-};
-
 let isDel = true;
 let orderMsg = "";
 let amtIsSource = false;
 let userRemovedORing = false;
+let autoAddedORing = false;
 let lastTotalText = "";
 
 (function initTimeAndStatus() {
@@ -431,6 +434,7 @@ let lastTotalText = "";
     else s.innerText = "🔴 Closed • Opens 7AM";
   }
 
+  // Night mode after 6 PM Lagos
   if (h >= 18 || h < 6) {
     document.body.classList.add("night-mode");
     const badge = document.getElementById("heroBadge");
@@ -513,6 +517,7 @@ function setQty(id, val) {
     const minusBtn = stepper.querySelector("button:first-child");
     if (minusBtn) minusBtn.disabled = n <= min;
   }
+  // Update selected state on accessory cards
   updateAddonSelected();
 }
 
@@ -544,9 +549,11 @@ function stepORing(delta) {
   if (next <= 0) {
     setQty("oringQty", 0);
     userRemovedORing = true;
+    autoAddedORing = false;
   } else {
     setQty("oringQty", next);
     userRemovedORing = false;
+    autoAddedORing = false; // user took control
   }
   calc();
 }
@@ -621,7 +628,7 @@ function maybeUncheckFill(currentKg) {
   const expected = (cylKg || 0) * qty;
   if (cylKg === null || Math.abs(currentKg - expected) > 0.001) {
     fillEl.checked = false;
-  }
+    }
 }
 
 function syncPresetButtons(kgVal) {
@@ -715,7 +722,7 @@ function getCurrentItem() {
 function triggerPricePop() {
   const el = document.getElementById("total");
   el.classList.remove("pop");
-  void el.offsetWidth;
+  void el.offsetWidth; // reflow
   el.classList.add("pop");
 }
 
@@ -726,8 +733,15 @@ function calc() {
 
   if (k >= 12.5 && getQty("oringQty") === 0 && !userRemovedORing) {
     setQty("oringQty", 1);
+    autoAddedORing = true;
   }
-  if (k < 12.5) userRemovedORing = false;
+  if (k < 12.5) {
+    userRemovedORing = false;
+    if (autoAddedORing) {
+      setQty("oringQty", 0);
+      autoAddedORing = false;
+    }
+  }
 
   const oq = getQty("oringQty");
   let a = 0;
@@ -858,8 +872,17 @@ function validateAddress() {
   const addrVal = addrInput.value.trim();
   const lower = addrVal.toLowerCase().replace(/\s+/g, " ");
 
-  const isJustArea = AREA_NAMES.some(a => lower === a || lower === a + " -" || lower === a + " - ");
-  if (!addrVal || addrVal.endsWith("-") || addrVal.endsWith("- ") || isJustArea || addrVal.length < 7) {
+  // Bare area name only
+  const isJustArea = AREA_NAMES.some(a => lower === a || lower === a + " -" || lower === a + " -");
+
+  // If there's a hyphen, require at least 2 chars of street/house after it
+  let streetPartOk = true;
+  if (addrVal.includes("-")) {
+    const after = addrVal.split("-").slice(1).join("-").trim();
+    streetPartOk = after.length >= 2;
+  }
+
+  if (!addrVal || addrVal.endsWith("-") || isJustArea || !streetPartOk || addrVal.length < 5) {
     addrInput.classList.add("err");
     document.getElementById("addrErr").style.display = "block";
     addrInput.focus();
@@ -934,6 +957,7 @@ document.getElementById("addr").addEventListener("input", () => {
   calc();
 });
 
+// Scroll reveal with IntersectionObserver
 function initReveal() {
   const els = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) {
@@ -958,9 +982,13 @@ document.addEventListener("DOMContentLoaded", () => {
   setQty("burnerQty", 0);
   setQty("hoseQty", 0);
   setQty("regulatorQty", 0);
+  // Sync cylinder wrapper if browser restored checked state
+  if (document.getElementById("buyCyl").checked) {
+    document.getElementById("cylWrap").classList.add("open");
+  }
   fromKg();
   initReveal();
 });
 </script>
 </body>
-  </html>
+</html>
