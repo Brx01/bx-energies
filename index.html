@@ -143,7 +143,7 @@ input.err{border-color:#dc2626;background:#fef2f2}
 .welcome{background:#e0f2fe;color:#0369a1;font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:8px;margin-bottom:10px;display:none}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .box{background:#fff;padding:18px;border-radius:14px;border:1px solid #e2e8f0;transition:background .4s,border-color .4s}
-.bulk{background:linear-gradient(135deg,#0B132B,#003d82);color:#fff;border-radius:18px;padding:24px;display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center}
+.bulk{background:linear-gradient(135deg,#0B132B,#003d82);color:#fff;border-radius:18px;padding:24px;display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center;content-visibility:auto;contain-intrinsic-size:auto 200px}
 .tag{display:inline-block;background:rgba(255,255,255,.12);color:#4ADE80;font-size:.76rem;font-weight:600;padding:4px 10px;border-radius:50px;margin:4px 4px 0 0}
 .gal img{width:100%;height:210px;object-fit:cover;border-radius:12px;display:block;background:#e2e8f0;aspect-ratio:3/2;content-visibility:auto}
 footer{background:#060B19;color:#94a3b8;padding:32px 16px;text-align:center;margin-top:30px;font-size:.9rem}
@@ -155,8 +155,6 @@ footer a{color:#00A8E8;text-decoration:none}
 /* Scroll reveal */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
-
-
 /* Sticky Call Button (mobile) */
 .call-sticky{display:none;position:fixed;bottom:20px;right:16px;z-index:999;background:linear-gradient(135deg,#0047AB,#00A8E8);color:#fff;padding:14px 18px;border-radius:50px;font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 6px 20px rgba(0,71,171,.4);align-items:center;gap:8px;transition:transform .2s}
 .call-sticky:active{transform:scale(.96)}
@@ -166,7 +164,7 @@ footer a{color:#00A8E8;text-decoration:none}
 .order-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .helper-note{font-size:.78rem;color:#64748b;margin-top:6px;line-height:1.4}
 .payment-note{font-size:.8rem;color:#334155;margin:8px 0 0;text-align:center}
-.tips-section{margin-top:8px}
+.tips-section{margin-top:8px;content-visibility:auto;contain-intrinsic-size:auto 300px}
 .tips-section details{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin-bottom:10px}
 .tips-section summary{font-weight:700;color:#0047AB;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
 .tips-section summary::-webkit-details-marker{display:none}
@@ -174,6 +172,14 @@ footer a{color:#00A8E8;text-decoration:none}
 .tips-section ul{margin:0;padding-left:18px;color:#334155;font-size:.9rem}
 .tips-section li{margin-bottom:6px}
 
+.faq-section{content-visibility:auto;contain-intrinsic-size:auto 400px}
+.faq-section details{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.faq-section summary{font-weight:700;color:#0B132B;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.faq-section summary::-webkit-details-marker{display:none}
+.faq-section summary::before{content:"▸";color:#00A8E8;font-size:1rem}
+.faq-section details[open] summary::before{content:"▾"}
+.faq-section details[open] summary{margin-bottom:10px;color:#0047AB}
+.faq-section p{margin:0;color:#334155;font-size:.9rem;line-height:1.5}
 @media(max-width:768px){
   .hero,.bulk,.g2{grid-template-columns:1fr}
   .logo img{height:56px;max-width:220px}
@@ -185,7 +191,7 @@ footer a{color:#00A8E8;text-decoration:none}
 
 <header>
   <a href="https://bxenergies.com.ng" class="logo" aria-label="BX Energies Home">
-    <img src="logo.png" alt="BX Energies" width="280" height="72" decoding="async" fetchpriority="high" loading="eager">
+    <img src="logo.png" alt="BX Energies" width="280" height="72" sizes="(max-width:768px) 220px, 280px" decoding="async" fetchpriority="high" loading="eager">
   </a>
   <span id="live-status" class="status">🟢 Open Now</span>
 </header>
@@ -198,7 +204,7 @@ footer a{color:#00A8E8;text-decoration:none}
       <p style="color:#64748b">100% digitally metered LPG refills, brand-new cylinders & accessories, and free home safety leak checks. Open Mon–Sat (7am–9pm) & Sun (10am–9pm).</p>
       <a href="https://wa.me/2349038098658?text=Hello%20BX%20Energies%2C%20I%27d%20like%20to%20place%20a%20gas%20order." target="_blank" rel="noopener noreferrer" class="btn">📲 Chat on WhatsApp</a>
       <div class="hero-img">
-        <img src="plant-day.jpg" width="600" height="400" alt="BX Energies LPG plant at Amagba Junction, Benin City – 1.5MT digitally metered cooking gas facility" decoding="async" fetchpriority="high" loading="eager">
+        <img src="plant-day.jpg" width="600" height="400" sizes="(max-width:768px) 100vw, 540px" alt="BX Energies LPG plant at Amagba Junction, Benin City – 1.5MT digitally metered cooking gas facility" decoding="async" fetchpriority="high" loading="eager">
         <span class="badge" id="heroBadge">🏭 1.5MT Plant • Amagba Junction</span>
       </div>
     </div>
@@ -258,7 +264,7 @@ footer a{color:#00A8E8;text-decoration:none}
           <label style="font-weight:700;color:#15803d;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:10px">
             <input type="checkbox" id="fillCyl" onchange="onFillToggle()"> Fill this cylinder
           </label>
-          <p id="cylNote" class="helper-note" style="display:none">New cylinder arrives <strong>empty</strong>. Any kg you enter is treated as a refill for an existing cylinder you already own.</p>
+          <p id="cylNote" class="helper-note" style="display:none">If “Fill this cylinder” is not ticked, your brand-new cylinder will arrive <strong>Empty</strong>. Any kg you enter is treated as a refill for an existing cylinder you already own.</p>
         </div>
       </div>
 
@@ -342,7 +348,7 @@ footer a{color:#00A8E8;text-decoration:none}
     </div>
   </section>
 
-  <section class="wrap grid3">
+  <section class="wrap grid3" style="content-visibility:auto;contain-intrinsic-size:auto 180px">
     <div class="box reveal"><h3 style="margin-top:0;color:#0047AB" class="feature-h3">⚖️ Zero Under-Filling</h3><p style="margin:0">Weighed empty and re-weighed after filling on calibrated digital scales so you get exact value.</p></div>
     <div class="box reveal"><h3 style="margin-top:0;color:#0047AB" class="feature-h3">⚡ Fast Dispatch</h3><p style="margin:0">Rapid pickup and doorstep delivery across Amagba axis, Amagba GRA, BIU, and Benin City.</p></div>
     <div class="box reveal"><h3 style="margin-top:0;color:#0047AB" class="feature-h3">🛡️ Free Safety Check</h3><p style="margin:0">Complimentary regulator and hose leak inspection with every home delivery.</p></div>
@@ -385,7 +391,57 @@ footer a{color:#00A8E8;text-decoration:none}
     </details>
   </section>
 
-  <section class="wrap">
+  
+  <section class="wrap faq-section">
+    <h2 style="text-align:center;color:#0047AB;margin:0 0 16px">Frequently Asked Questions</h2>
+
+    <details>
+      <summary>How long does delivery take?</summary>
+      <p>Most deliveries in Amagba Junction, Amagba GRA, BIU Axis, Limit Road and nearby areas arrive within <strong>30–60 minutes</strong>. We’ll confirm on WhatsApp once your order is received.</p>
+    </details>
+
+    <details>
+      <summary>Do I need to be at home for delivery?</summary>
+      <p>Yes — someone needs to receive the cylinder and complete payment (cash, transfer or POS). If you’ll be unavailable, let us know on WhatsApp so we can arrange a suitable time.</p>
+    </details>
+
+    <details>
+      <summary>How do I know I’m getting the full weight?</summary>
+      <p>Every refill is weighed on a calibrated digital scale — empty first, then after filling. You pay only for the exact kilograms dispensed. We also offer a free safety check with home deliveries.</p>
+    </details>
+
+    <details>
+      <summary>What payment methods do you accept?</summary>
+      <p>Cash, bank transfer, or POS on delivery. Choose whichever is most convenient for you.</p>
+    </details>
+
+    <details>
+      <summary>Can I buy a brand-new cylinder and have it filled?</summary>
+      <p>Yes. Tick “Need a Brand-New Cylinder?” and also tick “Fill this cylinder”. If you leave “Fill this cylinder” unticked, the new cylinder will arrive empty.</p>
+    </details>
+
+    <details>
+      <summary>What areas do you deliver to?</summary>
+      <p>We currently deliver across Amagba Junction, Amagba GRA, BIU Axis, Limit Road, Aruogba, Sapele Road and surrounding parts of Benin City. Message us on WhatsApp if you’re unsure whether we cover your location.</p>
+    </details>
+
+    <details>
+      <summary>What are your opening hours?</summary>
+      <p>Monday–Saturday: 7:00 AM – 9:00 PM<br>Sunday: 10:00 AM – 9:00 PM</p>
+    </details>
+
+    <details>
+      <summary>Do you supply hotels, bakeries and restaurants?</summary>
+      <p>Yes. We offer priority scheduled refills, 50 kg cylinder swaps and dedicated account support for commercial customers. Tap “Request Bulk Quote” or message us on WhatsApp.</p>
+    </details>
+
+    <details>
+      <summary>What if my regulator or hose is leaking?</summary>
+      <p>We provide a free safety leak check with every home delivery. You can also buy a new regulator, hose or valve O-ring from us — just add them in the order calculator.</p>
+    </details>
+  </section>
+
+<section class="wrap">
     <h2 style="text-align:center;color:#0047AB;margin:0 0 16px" class="section-h2">Inside BX Energies Plant & Shop</h2>
     <div class="grid3">
       <div class="box gal reveal">
@@ -991,20 +1047,24 @@ document.getElementById("addr").addEventListener("input", () => {
 
 // Scroll reveal with IntersectionObserver
 function initReveal() {
-  const els = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) {
-    els.forEach(el => el.classList.add("visible"));
-    return;
-  }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-  els.forEach(el => io.observe(el));
+  const run = () => {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(el => el.classList.add("visible"));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    els.forEach(el => io.observe(el));
+  };
+  if ("requestIdleCallback" in window) requestIdleCallback(run, { timeout: 1200 });
+  else setTimeout(run, 100);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
