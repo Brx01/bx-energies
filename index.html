@@ -156,6 +156,24 @@ footer a{color:#00A8E8;text-decoration:none}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
+
+/* Sticky Call Button (mobile) */
+.call-sticky{display:none;position:fixed;bottom:20px;right:16px;z-index:999;background:linear-gradient(135deg,#0047AB,#00A8E8);color:#fff;padding:14px 18px;border-radius:50px;font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 6px 20px rgba(0,71,171,.4);align-items:center;gap:8px;transition:transform .2s}
+.call-sticky:active{transform:scale(.96)}
+@media(max-width:768px){.call-sticky{display:inline-flex}}
+/* Order confirmation toast */
+.order-toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:#0B132B;color:#4ADE80;padding:14px 22px;border-radius:12px;font-weight:700;font-size:.9rem;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:center;max-width:90%}
+.order-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.helper-note{font-size:.78rem;color:#64748b;margin-top:6px;line-height:1.4}
+.payment-note{font-size:.8rem;color:#334155;margin:8px 0 0;text-align:center}
+.tips-section{margin-top:8px}
+.tips-section details{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.tips-section summary{font-weight:700;color:#0047AB;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.tips-section summary::-webkit-details-marker{display:none}
+.tips-section details[open] summary{margin-bottom:10px}
+.tips-section ul{margin:0;padding-left:18px;color:#334155;font-size:.9rem}
+.tips-section li{margin-bottom:6px}
+
 @media(max-width:768px){
   .hero,.bulk,.g2{grid-template-columns:1fr}
   .logo img{height:56px;max-width:220px}
@@ -240,6 +258,7 @@ footer a{color:#00A8E8;text-decoration:none}
           <label style="font-weight:700;color:#15803d;font-size:.88rem;cursor:pointer;display:flex;align-items:center;gap:6px;margin-top:10px">
             <input type="checkbox" id="fillCyl" onchange="onFillToggle()"> Fill this cylinder
           </label>
+          <p id="cylNote" class="helper-note" style="display:none">New cylinder arrives <strong>empty</strong>. Any kg you enter is treated as a refill for an existing cylinder you already own.</p>
         </div>
       </div>
 
@@ -248,6 +267,7 @@ footer a{color:#00A8E8;text-decoration:none}
         <button type="button" class="s-btn active" id="btnDel" onclick="setSrv(true)">🚚 Pickup + Delivery (₦2,000)</button>
         <button type="button" class="s-btn" id="btnWalk" onclick="setSrv(false)">⛽ Plant Walk-In (₦0)</button>
       </div>
+      <p id="delTimeNote" class="helper-note" style="margin-top:4px">⏱ Usually delivered within <strong>30–60 minutes</strong> in Amagba axis, GRA, BIU & nearby areas.</p>
 
       <div id="addrWrap">
         <label class="lbl" for="addr">Your Estate / Street:</label>
@@ -259,7 +279,7 @@ footer a{color:#00A8E8;text-decoration:none}
           <button type="button" class="chip" data-area="Aruogba" onclick="pickArea('Aruogba')">Aruogba</button>
           <button type="button" class="chip" data-area="Sapele Road" onclick="pickArea('Sapele Road')">Sapele Road</button>
         </div>
-        <input type="text" id="addr" placeholder="Tap an area above or type street/house no...">
+        <input type="text" id="addr" placeholder="Tap an area above or type street/house no..." autocomplete="street-address">
         <div id="addrErr" class="err-msg">Please add your street or house number (e.g. Amagba GRA - House 12).</div>
       </div>
 
@@ -314,6 +334,8 @@ footer a{color:#00A8E8;text-decoration:none}
 
       <div id="orderErr" class="err-msg" style="margin-bottom:8px">Please select gas weight, a new cylinder, or at least one accessory before ordering.</div>
 
+      <p class="payment-note">💳 Payment: <strong>Cash</strong>, <strong>Bank Transfer</strong> or <strong>POS</strong> on delivery</p>
+      <p id="loyaltyNote" class="helper-note" style="text-align:center;display:none">🔁 Returning customer — ask about our refill loyalty perk on WhatsApp!</p>
       <a id="waOrderBtn" href="https://wa.me/2349038098658" target="_blank" rel="noopener noreferrer" onclick="return validateOrder(event)" class="btn" style="width:100%">📲 Send Order via WhatsApp</a>
       <button type="button" onclick="copyOrder()" id="copyBtn" class="btn-sec">📋 Copy Order Summary</button>
       <p style="text-align:center;margin:10px 0 0;font-size:.85rem;color:#64748b">Prefer to call? <a href="tel:+2349038098658" style="color:#0047AB;font-weight:700;text-decoration:none">0903 809 8658</a></p>
@@ -336,6 +358,31 @@ footer a{color:#00A8E8;text-decoration:none}
       </div>
       <a href="https://wa.me/2349038098658?text=Hello%20BX%20Energies%2C%20I%20need%20a%20bulk%20LPG%20quote" target="_blank" rel="noopener noreferrer" class="btn">📋 Request Bulk Quote</a>
     </div>
+  </section>
+
+
+  <section class="wrap tips-section">
+    <h2 style="text-align:center;color:#0047AB;margin:0 0 16px">Helpful LPG Tips</h2>
+    <details>
+      <summary>How to know if your cylinder is under-filled</summary>
+      <ul>
+        <li>Always weigh the cylinder <strong>empty</strong> first, then again after filling. The difference should match the kg you paid for.</li>
+        <li>A 12.5 kg refill should add about 12.5 kg to the empty weight (tare weight is usually stamped on the cylinder neck).</li>
+        <li>If the scale reading looks short, ask the attendant to re-weigh in front of you. BX Energies uses calibrated digital scales for every refill.</li>
+        <li>Keep your receipt. It should show the exact kg dispensed.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Safety tips for home LPG</summary>
+      <ul>
+        <li>Check your regulator and hose for cracks or leaks every few months. A soapy-water test (bubbles = leak) is simple and effective.</li>
+        <li>Store cylinders upright in a well-ventilated area, away from heat sources and direct sunlight.</li>
+        <li>Never use a damaged or expired cylinder. If the valve is hard to turn or smells of gas when closed, replace it.</li>
+        <li>Turn the cylinder valve off when not cooking for long periods, and always turn it off before changing the regulator.</li>
+        <li>Install a simple gas alarm or keep a torch nearby. Never search for a leak with a naked flame.</li>
+        <li>BX Energies offers a <strong>free safety leak check</strong> with every home delivery.</li>
+      </ul>
+    </details>
   </section>
 
   <section class="wrap">
@@ -421,6 +468,8 @@ function loadCustomer() {
     if (data.orderCount && data.orderCount >= 1) {
       document.getElementById("welcomeBadge").style.display = "block";
       document.getElementById("orderNum").textContent = data.orderCount + 1;
+      const loyalty = document.getElementById("loyaltyNote");
+      if (loyalty) loyalty.style.display = "block";
     }
   } catch (e) {}
 }
@@ -528,12 +577,14 @@ function stepORing(delta) {
 function toggleCyl() {
   const checked = document.getElementById("buyCyl").checked;
   const wrap = document.getElementById("cylWrap");
+  const note = document.getElementById("cylNote");
   if (checked) {
     wrap.classList.add("open");
   } else {
     wrap.classList.remove("open");
     document.getElementById("fillCyl").checked = false;
     setQty("qtyCyl", 1);
+    if (note) note.style.display = "none";
     const curKg = parseFloat(document.getElementById("kg").value) || 0;
     if (curKg === 0) {
       document.getElementById("kg").value = 12.5;
@@ -547,6 +598,9 @@ function toggleCyl() {
     document.getElementById("amt").value = 0;
     amtIsSource = false;
     syncPresetButtons(0);
+    if (note) note.style.display = "block";
+  } else if (note) {
+    note.style.display = "none";
   }
   calc();
 }
@@ -557,13 +611,16 @@ function onCylSizeChange() {
 }
 
 function onFillToggle() {
+  const note = document.getElementById("cylNote");
   if (document.getElementById("fillCyl").checked) {
+    if (note) note.style.display = "none";
     applyFillKg();
   } else {
     document.getElementById("kg").value = 0;
     document.getElementById("amt").value = 0;
     amtIsSource = false;
     syncPresetButtons(0);
+    if (document.getElementById("buyCyl").checked && note) note.style.display = "block";
     calc();
   }
 }
@@ -622,6 +679,8 @@ function setSrv(d) {
   document.getElementById("btnDel").classList.toggle("active", d);
   document.getElementById("btnWalk").classList.toggle("active", !d);
   document.getElementById("addrWrap").style.display = d ? "block" : "none";
+  const delNote = document.getElementById("delTimeNote");
+  if (delNote) delNote.style.display = d ? "block" : "none";
   clearAddrErr();
   calc();
 }
@@ -636,7 +695,6 @@ function fromKg(fromButton) {
     maybeUncheckFill(k);
     syncPresetButtons(k);
   }
-  if (k < 12.5) userRemovedORing = false;
   calc();
 }
 
@@ -649,7 +707,6 @@ function fromAmt() {
   document.getElementById("kg").value = parseFloat(k.toFixed(2));
   maybeUncheckFill(k);
   syncPresetButtons(k);
-  if (k < 12.5) userRemovedORing = false;
   calc();
 }
 
@@ -830,7 +887,7 @@ function calc() {
 
 function hasItems() {
   const item = getCurrentItem();
-  return item.kg > 0 || item.buyCyl || item.accessories.length > 0 || getQty("oringQty") > 0;
+  return item.kg > 0 || item.buyCyl || item.accessories.length > 0;
 }
 
 function validateAddress() {
@@ -870,7 +927,15 @@ function validateOrder(e) {
     e.preventDefault();
     valid = false;
   }
-  if (valid) saveCustomer();
+  if (valid) {
+    saveCustomer();
+    // Show confirmation toast (WhatsApp will still open)
+    const toast = document.getElementById("orderToast");
+    if (toast) {
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 4000);
+    }
+  }
   return valid;
 }
 
@@ -945,7 +1010,7 @@ function initReveal() {
 document.addEventListener("DOMContentLoaded", () => {
   loadCustomer();
   setQty("qtyCyl", 1);
-  setQty("oringQty", 0);
+  // Do not force oringQty to 0 — calc() will auto-add free O-Ring when kg >= 12.5
   setQty("burnerQty", 0);
   setQty("hoseQty", 0);
   setQty("regulatorQty", 0);
@@ -953,9 +1018,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.getElementById("buyCyl").checked) {
     document.getElementById("cylWrap").classList.add("open");
   }
-  fromKg();
+  fromKg(); // triggers calc() which handles free O-Ring
   initReveal();
 });
 </script>
+<a href="tel:+2349038098658" class="call-sticky" aria-label="Call BX Energies">📞 Call Now</a>
+<div id="orderToast" class="order-toast">✅ Order sent! We'll reply on WhatsApp shortly.</div>
 </body>
 </html>
