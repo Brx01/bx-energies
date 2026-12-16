@@ -162,20 +162,20 @@ footer a{color:#00A8E8;text-decoration:none}
 .order-sticky:active{transform:scale(.96)}
 @media(max-width:768px){.order-sticky{display:inline-flex}}
 /* Bulk form */
-.bulk-form{display:none;margin-top:16px;background:linear-gradient(135deg,rgba(0,71,171,.35),rgba(0,168,232,.2));border-radius:14px;padding:18px;border:1px solid rgba(0,168,232,.4);grid-column:1/-1;box-shadow:0 4px 20px rgba(0,71,171,.2)}
+.bulk-form{display:none;margin-top:16px;background:linear-gradient(135deg,#0B132B,#003d82);border-radius:14px;padding:20px;border:2px solid #4ADE80;grid-column:1/-1;box-shadow:0 8px 28px rgba(0,0,0,.4)}
 .bulk-form.open{display:block}
-.bulk-form label{display:block;font-size:.8rem;font-weight:600;color:#7dd3fc;margin:8px 0 4px}
-.bulk-form input,.bulk-form select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,168,232,.35);background:rgba(11,19,43,.65);color:#fff;font-size:.9rem}
-.bulk-form input:focus,.bulk-form select:focus{outline:none;border-color:#00A8E8;box-shadow:0 0 0 3px rgba(0,168,232,.25)}
-.bulk-form input::placeholder{color:#64748b}
+.bulk-form label{display:block;font-size:.82rem;font-weight:700;color:#4ADE80;margin:8px 0 4px}
+.bulk-form input,.bulk-form select{width:100%;padding:11px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;font-size:.92rem}
+.bulk-form input:focus,.bulk-form select:focus{outline:none;border-color:#00A8E8;box-shadow:0 0 0 3px rgba(0,168,232,.3);background:rgba(255,255,255,.15)}
+.bulk-form input::placeholder{color:#94a3b8}
 .bulk-form select option{background:#0B132B;color:#fff}
-.bulk-form .bulk-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bulk-form .bulk-check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.85rem;color:#e2e8f0}
-.bulk-form .bulk-check input{width:auto;accent-color:#00A8E8}
-.bulk-form .bulk-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.bulk-form .bulk-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bulk-form .bulk-check{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.88rem;color:#e2e8f0;font-weight:600}
+.bulk-form .bulk-check input{width:auto;accent-color:#4ADE80;width:18px;height:18px}
+.bulk-form .bulk-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .bulk-form .bulk-actions .btn{flex:1;min-width:140px;text-align:center}
-.bulk-form .bulk-cancel{background:transparent;border:1px solid rgba(0,168,232,.5);color:#7dd3fc;padding:10px 16px;border-radius:50px;font-weight:600;cursor:pointer;transition:background .2s}
-.bulk-form .bulk-cancel:hover{background:rgba(0,168,232,.15)}
+.bulk-form .bulk-cancel{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;padding:10px 16px;border-radius:50px;font-weight:700;cursor:pointer;transition:background .2s}
+.bulk-form .bulk-cancel:hover{background:rgba(255,255,255,.2)}
 @media(max-width:600px){.bulk-form .bulk-row{grid-template-columns:1fr}}
 
 /* Order confirmation toast */
