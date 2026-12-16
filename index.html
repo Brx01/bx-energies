@@ -15,7 +15,9 @@
 <link rel="canonical" href="https://bxenergies.com.ng">
 <link rel="dns-prefetch" href="https://wa.me">
 <link rel="preconnect" href="https://wa.me" crossorigin>
+<link rel="preload" href="logo.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="logo.png" as="image" type="image/png" fetchpriority="high">
+<link rel="preload" href="plant-day.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="plant-day.jpg" as="image" type="image/jpeg" fetchpriority="high">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -75,7 +77,8 @@
       "itemOffered": {"@type":"Product","name":"LPG Cooking Gas Refill","description":"Digitally metered LPG refill"},
       "price": "1500",
       "priceCurrency": "NGN",
-      "priceSpecification": {"@type":"UnitPriceSpecification","price":"1500","priceCurrency":"NGN","unitText":"kg"}
+      "priceSpecification": {"@type":"UnitPriceSpecification","price":"1500","priceCurrency":"NGN","unitText":"kg"},
+      "priceValidUntil": "2027-03-16"
     }]
   }
 }
@@ -156,9 +159,27 @@ footer a{color:#00A8E8;text-decoration:none}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
 /* Sticky Call Button (mobile) */
-.call-sticky{display:none;position:fixed;bottom:20px;right:16px;z-index:999;background:linear-gradient(135deg,#0047AB,#00A8E8);color:#fff;padding:14px 18px;border-radius:50px;font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 6px 20px rgba(0,71,171,.4);align-items:center;gap:8px;transition:transform .2s}
-.call-sticky:active{transform:scale(.96)}
-@media(max-width:768px){.call-sticky{display:inline-flex}}
+
+.order-sticky{display:none;position:fixed;bottom:20px;right:16px;z-index:999;background:linear-gradient(135deg,#0047AB,#00A8E8,#4ADE80);color:#fff;padding:14px 18px;border-radius:50px;font-weight:700;font-size:.88rem;text-decoration:none;box-shadow:0 6px 20px rgba(0,71,171,.4);align-items:center;gap:8px;transition:transform .2s,opacity .3s;border:none;cursor:pointer}
+.order-sticky:active{transform:scale(.96)}
+@media(max-width:768px){.order-sticky{display:inline-flex}}
+/* Bulk form */
+.bulk-form{display:none;margin-top:16px;background:linear-gradient(135deg,rgba(0,71,171,.35),rgba(0,168,232,.2));border-radius:14px;padding:18px;border:1px solid rgba(0,168,232,.4);grid-column:1/-1;box-shadow:0 4px 20px rgba(0,71,171,.2)}
+.bulk-form.open{display:block}
+.bulk-form label{display:block;font-size:.8rem;font-weight:600;color:#7dd3fc;margin:8px 0 4px}
+.bulk-form input,.bulk-form select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,168,232,.35);background:rgba(11,19,43,.65);color:#fff;font-size:.9rem}
+.bulk-form input:focus,.bulk-form select:focus{outline:none;border-color:#00A8E8;box-shadow:0 0 0 3px rgba(0,168,232,.25)}
+.bulk-form input::placeholder{color:#64748b}
+.bulk-form select option{background:#0B132B;color:#fff}
+.bulk-form .bulk-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bulk-form .bulk-check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.85rem;color:#e2e8f0}
+.bulk-form .bulk-check input{width:auto;accent-color:#00A8E8}
+.bulk-form .bulk-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.bulk-form .bulk-actions .btn{flex:1;min-width:140px;text-align:center}
+.bulk-form .bulk-cancel{background:transparent;border:1px solid rgba(0,168,232,.5);color:#7dd3fc;padding:10px 16px;border-radius:50px;font-weight:600;cursor:pointer;transition:background .2s}
+.bulk-form .bulk-cancel:hover{background:rgba(0,168,232,.15)}
+@media(max-width:600px){.bulk-form .bulk-row{grid-template-columns:1fr}}
+
 /* Order confirmation toast */
 .order-toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:#0B132B;color:#4ADE80;padding:14px 22px;border-radius:12px;font-weight:700;font-size:.9rem;z-index:1000;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:center;max-width:90%}
 .order-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -186,12 +207,73 @@ footer a{color:#00A8E8;text-decoration:none}
   header{padding:10px 12px}
 }
 </style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long does delivery take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most deliveries in Amagba Junction, Amagba GRA, BIU Axis, Limit Road and nearby areas arrive within 30–60 minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to be at home for delivery?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes — someone needs to receive the cylinder and complete payment (cash, transfer or POS)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I know I'm getting the full weight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every refill is weighed on a calibrated digital scale — empty first, then after filling. You pay only for the exact kilograms dispensed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What payment methods do you accept?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cash, bank transfer, or POS on delivery."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What areas do you deliver to?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Amagba Junction, Amagba GRA, BIU Axis, Limit Road, Aruogba, Sapele Road and surrounding parts of Benin City."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are your opening hours?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monday–Saturday 7:00 AM – 9:00 PM. Sunday 10:00 AM – 9:00 PM."
+      }
+    }
+  ]
+}
+</script>
+
 </head>
 <body>
 
 <header>
   <a href="https://bxenergies.com.ng" class="logo" aria-label="BX Energies Home">
-    <img src="logo.png" alt="BX Energies" width="280" height="72" sizes="(max-width:768px) 220px, 280px" decoding="async" fetchpriority="high" loading="eager">
+    <picture>
+      <source srcset="logo.webp" type="image/webp">
+      <img src="logo.png" alt="BX Energies" width="280" height="72" sizes="(max-width:768px) 220px, 280px" decoding="async" fetchpriority="high" loading="eager">
+    </picture>
   </a>
   <span id="live-status" class="status">🟢 Open Now</span>
 </header>
@@ -204,7 +286,10 @@ footer a{color:#00A8E8;text-decoration:none}
       <p style="color:#64748b">100% digitally metered LPG refills, brand-new cylinders & accessories, and free home safety leak checks. Open Mon–Sat (7am–9pm) & Sun (10am–9pm).</p>
       <a href="https://wa.me/2349038098658?text=Hello%20BX%20Energies%2C%20I%27d%20like%20to%20place%20a%20gas%20order." target="_blank" rel="noopener noreferrer" class="btn">📲 Chat on WhatsApp</a>
       <div class="hero-img">
-        <img src="plant-day.jpg" width="600" height="400" sizes="(max-width:768px) 100vw, 540px" alt="BX Energies LPG plant at Amagba Junction, Benin City – 1.5MT digitally metered cooking gas facility" decoding="async" fetchpriority="high" loading="eager">
+        <picture>
+          <source srcset="plant-day.webp" type="image/webp">
+          <img src="plant-day.jpg" width="600" height="400" sizes="(max-width:768px) 100vw, 540px" alt="BX Energies LPG plant at Amagba Junction, Benin City – 1.5MT digitally metered cooking gas facility" decoding="async" fetchpriority="high" loading="eager">
+        </picture>
         <span class="badge" id="heroBadge">🏭 1.5MT Plant • Amagba Junction</span>
       </div>
     </div>
@@ -362,10 +447,61 @@ footer a{color:#00A8E8;text-decoration:none}
         <p style="color:#cbd5e1;margin:0;font-size:.92rem">Priority scheduled refills, 50kg cylinder swaps, and dedicated account support across Benin City.</p>
         <div style="margin-top:10px"><span class="tag">🍽️ Restaurants</span><span class="tag">🍞 Bakeries</span><span class="tag">🏨 Hotels</span><span class="tag">🏘️ Estates</span></div>
       </div>
-      <a href="https://wa.me/2349038098658?text=Hello%20BX%20Energies%2C%20I%20need%20a%20bulk%20LPG%20quote" target="_blank" rel="noopener noreferrer" class="btn">📋 Request Bulk Quote</a>
+      <button type="button" class="btn" id="bulkToggleBtn" onclick="toggleBulkForm()">📋 Request Bulk Quote</button>
+    </div>
+      <div id="bulkForm" class="bulk-form">
+        <div class="bulk-row">
+          <div>
+            <label for="bulkBiz">Business Name *</label>
+            <input type="text" id="bulkBiz" placeholder="e.g. Royal Taste Bakery" autocomplete="organization">
+          </div>
+          <div>
+            <label for="bulkType">Business Type</label>
+            <select id="bulkType">
+              <option value="Restaurant">Restaurant</option>
+              <option value="Bakery">Bakery</option>
+              <option value="Hotel">Hotel</option>
+              <option value="Estate / Hostel">Estate / Hostel</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="bulk-row">
+          <div>
+            <label for="bulkVol">Est. Volume</label>
+            <select id="bulkVol">
+              <option value="Under 50 kg / week">Under 50 kg / week</option>
+              <option value="50–100 kg / week">50–100 kg / week</option>
+              <option value="100–250 kg / week" selected>100–250 kg / week</option>
+              <option value="250–500 kg / week">250–500 kg / week</option>
+              <option value="500+ kg / week">500+ kg / week</option>
+            </select>
+          </div>
+          <div>
+            <label for="bulkFreq">Frequency</label>
+            <select id="bulkFreq">
+              <option value="Daily">Daily</option>
+              <option value="Twice a Week" selected>Twice a Week</option>
+              <option value="Weekly">Weekly</option>
+              <option value="Bi-weekly">Bi-weekly</option>
+              <option value="Monthly">Monthly</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="bulkLoc">Location *</label>
+          <input type="text" id="bulkLoc" placeholder="e.g. Sapele Road, Benin City" autocomplete="street-address">
+        </div>
+        <label class="bulk-check">
+          <input type="checkbox" id="bulkSwap"> Need 50kg Cylinder Swap / Loan?
+        </label>
+        <div class="bulk-actions">
+          <button type="button" class="btn" onclick="submitBulkQuote()">📲 Send Quote Request</button>
+          <button type="button" class="bulk-cancel" onclick="toggleBulkForm(false)">Cancel</button>
+        </div>
+      </div>
     </div>
   </section>
-
 
   <section class="wrap tips-section">
     <h2 style="text-align:center;color:#0047AB;margin:0 0 16px">Helpful LPG Tips</h2>
@@ -445,12 +581,18 @@ footer a{color:#00A8E8;text-decoration:none}
     <h2 style="text-align:center;color:#0047AB;margin:0 0 16px" class="section-h2">Inside BX Energies Plant & Shop</h2>
     <div class="grid3">
       <div class="box gal reveal">
-        <img src="plant-store.jpg" width="600" height="400" alt="BX Energies retail shop with brand-new LPG cylinders, regulators, hoses and camp burners" loading="lazy" decoding="async" fetchpriority="low">
+        <picture>
+          <source srcset="plant-store.webp" type="image/webp">
+          <img src="plant-store.jpg" width="600" height="400" alt="BX Energies retail shop with brand-new LPG cylinders, regulators, hoses and camp burners" loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
         <h3 style="font-size:1rem;margin:12px 0 4px;color:#0047AB" class="feature-h3">🛒 Mini Office & Accessories Shop</h3>
         <p style="margin:0;font-size:.88rem;color:#64748b">Walk in for brand-new cylinders, cookers, regulators, hoses, and camp burners.</p>
       </div>
       <div class="box gal reveal">
-        <img src="plant-night.jpg" width="600" height="400" alt="BX Energies LPG plant at night with bright lighting and digital price signage at Amagba Junction" loading="lazy" decoding="async" fetchpriority="low">
+        <picture>
+          <source srcset="plant-night.webp" type="image/webp">
+          <img src="plant-night.jpg" width="600" height="400" alt="BX Energies LPG plant at night with bright lighting and digital price signage at Amagba Junction" loading="lazy" decoding="async" fetchpriority="low">
+        </picture>
         <h3 style="font-size:1rem;margin:12px 0 4px;color:#0047AB" class="feature-h3">🌙 Open Late Until 9:00 PM Daily</h3>
         <p style="margin:0;font-size:.88rem;color:#64748b">Well-lit, secure refilling forecourt with bright digital price signage at Amagba Junction.</p>
       </div>
@@ -634,29 +776,33 @@ function toggleCyl() {
   const checked = document.getElementById("buyCyl").checked;
   const wrap = document.getElementById("cylWrap");
   const note = document.getElementById("cylNote");
+  const curKg = parseFloat(document.getElementById("kg").value) || 0;
   if (checked) {
     wrap.classList.add("open");
+    // Only clear kg if still at default 12.5 (user hasn't chosen a custom refill weight)
+    // Keep custom weights (e.g. 6 kg) so they can buy empty cylinder + refill existing
+    if (!document.getElementById("fillCyl").checked) {
+      if (Math.abs(curKg - 12.5) < 0.001) {
+        document.getElementById("kg").value = 0;
+        document.getElementById("amt").value = 0;
+        amtIsSource = false;
+        syncPresetButtons(0);
+      }
+      if (note) note.style.display = "block";
+    } else if (note) {
+      note.style.display = "none";
+    }
   } else {
     wrap.classList.remove("open");
     document.getElementById("fillCyl").checked = false;
     setQty("qtyCyl", 1);
     if (note) note.style.display = "none";
-    const curKg = parseFloat(document.getElementById("kg").value) || 0;
     if (curKg === 0) {
       document.getElementById("kg").value = 12.5;
       document.getElementById("amt").value = Math.round(12.5 * RATE);
       amtIsSource = false;
       syncPresetButtons(12.5);
     }
-  }
-  if (checked && !document.getElementById("fillCyl").checked) {
-    document.getElementById("kg").value = 0;
-    document.getElementById("amt").value = 0;
-    amtIsSource = false;
-    syncPresetButtons(0);
-    if (note) note.style.display = "block";
-  } else if (note) {
-    note.style.display = "none";
   }
   calc();
 }
@@ -700,15 +846,20 @@ function getSelectedCylKg() {
   return parseFloat(s.options[s.selectedIndex].dataset.kg) || 0;
 }
 
-function maybeUncheckFill(currentKg) {
+function maybeUncheckFill(currentKg, fromPreset) {
+  // Skip when typing Naira budget — rounding can differ slightly from exact cylinder kg
+  if (amtIsSource && !fromPreset) return;
   const fillEl = document.getElementById("fillCyl");
   if (!fillEl.checked) return;
   const cylKg = getSelectedCylKg();
   const qty = Math.max(1, getQty("qtyCyl"));
   const expected = (cylKg || 0) * qty;
-  if (cylKg === null || Math.abs(currentKg - expected) > 0.001) {
+  // Wider tolerance so budget rounding does not clear the tick
+  if (cylKg === null || Math.abs(currentKg - expected) > 0.05) {
     fillEl.checked = false;
-    }
+    const note = document.getElementById("cylNote");
+    if (note && document.getElementById("buyCyl").checked) note.style.display = "block";
+  }
 }
 
 function syncPresetButtons(kgVal) {
@@ -726,7 +877,7 @@ function setKg(v, b) {
   b.classList.add("active");
   document.getElementById("kg").value = v;
   amtIsSource = false;
-  maybeUncheckFill(v);
+  maybeUncheckFill(v, true);
   fromKg(true);
 }
 
@@ -1046,6 +1197,28 @@ document.getElementById("addr").addEventListener("input", () => {
 });
 
 // Scroll reveal with IntersectionObserver
+
+function initOrderSticky() {
+  const btn = document.getElementById("orderSticky");
+  const card = document.querySelector(".card");
+  if (!btn || !card || !("IntersectionObserver" in window)) return;
+  btn.style.opacity = "0";
+  btn.style.pointerEvents = "none";
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      // When calculator card is NOT visible, show jump button
+      if (entry.isIntersecting) {
+        btn.style.opacity = "0";
+        btn.style.pointerEvents = "none";
+      } else {
+        btn.style.opacity = "1";
+        btn.style.pointerEvents = "auto";
+      }
+    });
+  }, { threshold: 0.15 });
+  io.observe(card);
+}
+
 function initReveal() {
   const run = () => {
     const els = document.querySelectorAll(".reveal");
@@ -1067,6 +1240,54 @@ function initReveal() {
   else setTimeout(run, 100);
 }
 
+function toggleBulkForm(force) {
+  const form = document.getElementById("bulkForm");
+  const btn = document.getElementById("bulkToggleBtn");
+  if (!form) return;
+  const open = force === false ? false : (force === true ? true : !form.classList.contains("open"));
+  form.classList.toggle("open", open);
+  if (btn) btn.style.display = open ? "none" : "";
+  if (open) {
+    const biz = document.getElementById("bulkBiz");
+    if (biz) biz.focus();
+  }
+}
+
+function submitBulkQuote() {
+  const biz = (document.getElementById("bulkBiz").value || "").trim();
+  const type = document.getElementById("bulkType").value;
+  const vol = document.getElementById("bulkVol").value;
+  const freq = document.getElementById("bulkFreq").value;
+  const loc = (document.getElementById("bulkLoc").value || "").trim();
+  const swap = document.getElementById("bulkSwap").checked;
+
+  if (!biz || biz.length < 2) {
+    document.getElementById("bulkBiz").focus();
+    alert("Please enter your business name.");
+    return;
+  }
+  if (!loc || loc.length < 3) {
+    document.getElementById("bulkLoc").focus();
+    alert("Please enter your location.");
+    return;
+  }
+
+  let lines = [
+    "Hello BX Energies!",
+    "I'd like a Commercial / Bulk LPG Quote:",
+    "• Business: " + biz + " (" + type + ")",
+    "• Est. Volume: " + vol,
+    "• Frequency: " + freq,
+    "• Location: " + loc
+  ];
+  if (swap) lines.push("• Need 50kg Cylinder Swap / Loan: Yes");
+  lines.push("");
+  lines.push("Please share commercial pricing. Thank you!");
+
+  const msg = lines.join("\n");
+  window.open("https://wa.me/2349038098658?text=" + encodeURIComponent(msg), "_blank", "noopener,noreferrer");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   loadCustomer();
   setQty("qtyCyl", 1);
@@ -1080,9 +1301,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   fromKg(); // triggers calc() which handles free O-Ring
   initReveal();
+  if (typeof initOrderSticky === 'function') initOrderSticky();
 });
 </script>
-<a href="tel:+2349038098658" class="call-sticky" aria-label="Call BX Energies">📞 Call Now</a>
+<button type="button" id="orderSticky" class="order-sticky" onclick="document.querySelector('.card').scrollIntoView({behavior:'smooth',block:'start'})">🧮 Calculate &amp; Order</button>
 <div id="orderToast" class="order-toast">✅ Order sent! We'll reply on WhatsApp shortly.</div>
 </body>
 </html>
